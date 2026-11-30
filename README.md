@@ -1,7 +1,26 @@
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 public class Main {
-    static Scanner ler= new Scanner(System.in);
-    public static void main(String[] args){
+    static Scanner ler = new Scanner(System.in);
+
+    public static void main(String[] args) throws FileNotFoundException {
+        final int MAXESTUDANTES = 100;
+        int[] numEst = new int[MAXESTUDANTES];
+        int[] ectsInsc = new int[MAXESTUDANTES];
+        int[] ectsConc = new int[MAXESTUDANTES];
+        int[] projAtrib = new int[MAXESTUDANTES];
+        int[] prefObtida = new int[MAXESTUDANTES];
+        String[] nomeEst = new String[MAXESTUDANTES];
+        double[] mediaEst = new double[MAXESTUDANTES];
+        double[] pontEst = new double[MAXESTUDANTES];
+        int nEst = 0;
+        int[] codProj = new int[MAXESTUDANTES];
+        int[] ramoProj = new int[MAXESTUDANTES];
+        int[] vagasTot = new int[MAXESTUDANTES];
+        int[] vagasOcup = new int[MAXESTUDANTES];
+        String[] descProj = new String[MAXESTUDANTES];
+        int nProj = 0;
+        int[][] prefs = new int[MAXESTUDANTES][5];
         int opcao;
         do {
             menu();
@@ -9,7 +28,8 @@ public class Main {
             interpretarOpcao(opcao);
         } while (opcao != 0);
     }
-    public static void menu(){
+
+    public static void menu() {
         System.out.print("----------ATRIBUIÇÃO DE PROJETOS DE ESTÁGIO ----------\n" +
                 "1 -Carregar dados dos ficheiros\n" +
                 "2 - Listar estudantes por pontuação\n" +
@@ -21,32 +41,33 @@ public class Main {
                 "8 -Consultar projetos com vagas disponíveis\n" +
                 "9 -Apresentar estatísticas\n" +
                 "10 -Guardar resultados em ficheiros\n" +
-                "0 -Sair\n"+
+                "0 -Sair\n" +
                 "Digite a opção do menu:");
     }
-    public static void interpretarOpcao(int opcao){
-        switch (opcao){
+
+    public static void interpretarOpcao(int opcao) {
+        switch (opcao) {
             case 1:
                 break;
             case 2:
                 break;
-            case  3:
+            case 3:
                 break;
-            case  4:
+            case 4:
                 break;
-            case  5:
+            case 5:
                 break;
-            case  6:
+            case 6:
                 break;
-            case  7:
+            case 7:
                 break;
-            case  8:
+            case 8:
                 break;
-            case  9:
+            case 9:
                 break;
-            case  10:
+            case 10:
                 break;
-            case  0:
+            case 0:
                 System.out.print("A sair.");
                 break;
             default:
@@ -54,11 +75,29 @@ public class Main {
                 break;
         }
     }
-    public static int verificarInt(int num){
-        while(num<0){
+
+    public static int verificarInt(int num) {
+        while (num < 0) {
             System.out.print("Número inválido. Digite novamente:");
-            num= ler.nextInt();
+            num = ler.nextInt();
         }
         return num;
+    }
+
+    public static int procurarElem(int valor, int[] v, int numeroElem) {
+        boolean encontrou = false;
+        int i = 0;
+        while (i < numeroElem && !encontrou) {
+            if (v[i] == valor) {
+                encontrou = true;
+            } else {
+                i++;
+            }
+        }
+        if (encontrou) {
+            return i;
+        } else {
+            return -1;
+        }
     }
 }
