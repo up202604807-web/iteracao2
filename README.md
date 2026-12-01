@@ -100,4 +100,18 @@ public class Main {
             return -1;
         }
     }
+    public static float[] calcEficacia (int[]ectsInsc, int[]ectsConc) {
+        float[]eficacia = new float [5];
+        for (int i = 0; i < 5 ; i++) {
+            eficacia[i] = (float) ectsConc [i] / ectsInsc[i];
+        }
+        return eficacia;
+    }
+    public static float[] calcPA (float[]media, float[]eficacia) {
+        float[]pontAcademica = new float [5];
+        for (int i = 0; i < 5; i++) {
+            pontAcademica[i] = (float) media[i] * eficacia[i];
+        }
+        return eficacia;
+    }
 }
