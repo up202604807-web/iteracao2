@@ -116,11 +116,11 @@ public class Main {
         }
         return eficacia;
     }
-    public static float[] calcPA(float[] media, float[] eficacia, int nEst) {
-        float[] pontAcademica = new float[nEst];
+    public static float[] calcPA(float[] mediaEst, float[] eficacia, int nEst) {
+        float[] pontEst = new float[nEst];
         for (int i = 0; i < nEst; i++) {
-            pontAcademica[i] = media[i] * eficacia[i];
+            pontEst[i] = mediaEst[i] * eficacia[i];
         }
-        return pontAcademica;
+        return pontEst;
     }
 }
