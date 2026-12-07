@@ -105,18 +105,22 @@ public class Main {
             return -1;
         }
     }
-    public static float[] calcEficacia (int[]ectsInsc, int[]ectsConc) {
-        float[]eficacia = new float [5];
-        for (int i = 0; i < 5 ; i++) {
-            eficacia[i] = (float) ectsConc [i] / ectsInsc[i];
+    public static float[] calcEficacia(int[] ectsInsc, int[] ectsConc, int nEst) {
+        float[] eficacia = new float[nEst];
+        for (int i = 0; i < nEst; i++) {
+            if (ectsInsc[i] != 0) {
+                eficacia[i] = (float) ectsConc[i] / ectsInsc[i];
+            } else {
+                eficacia[i] = 0;
+            }
         }
         return eficacia;
     }
-    public static float[] calcPA (float[]media, float[]eficacia) {
-        float[]pontAcademica = new float [5];
-        for (int i = 0; i < 5; i++) {
-            pontAcademica[i] = (float) media[i] * eficacia[i];
+    public static float[] calcPA(float[] media, float[] eficacia, int nEst) {
+        float[] pontAcademica = new float[nEst];
+        for (int i = 0; i < nEst; i++) {
+            pontAcademica[i] = media[i] * eficacia[i];
         }
-        return eficacia;
+        return pontAcademica;
     }
 }
