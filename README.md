@@ -2,7 +2,6 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 public class Main {
     static Scanner ler = new Scanner(System.in);
-
     public static void main(String[] args) throws FileNotFoundException {
         final int MAXESTUDANTES = 100;
         int[] numEst = new int[MAXESTUDANTES];
@@ -22,13 +21,22 @@ public class Main {
         int nProj = 0;
         int[][] prefs = new int[MAXESTUDANTES][5];
         int opcao;
+        boolean carregado= false;
         do {
             menu();
             opcao = ler.nextInt();
-            interpretarOpcao(opcao);
-        } while (opcao != 0);
-    }
-
+            if (opcao == 1) {
+                interpretarOpcao(opcao);
+                carregado = true;
+            } else if (opcao >= 2 && opcao <= 10) {
+                if (!carregado) {
+                    System.out.println("Precisa de carregar os dados nos ficheiros. Seleciona a opção 1 do menu.");
+                } else {
+                    interpretarOpcao(opcao);
+                }
+            }
+        }while (opcao != 0) ;
+        }
     public static void menu() {
         System.out.print("----------ATRIBUIÇÃO DE PROJETOS DE ESTÁGIO ----------\n" +
                 "1 -Carregar dados dos ficheiros\n" +
@@ -44,7 +52,6 @@ public class Main {
                 "0 -Sair\n" +
                 "Digite a opção do menu:");
     }
-
     public static void interpretarOpcao(int opcao) {
         switch (opcao) {
             case 1:
@@ -75,7 +82,6 @@ public class Main {
                 break;
         }
     }
-
     public static int verificarInt(int num) {
         while (num < 0) {
             System.out.print("Número inválido. Digite novamente:");
@@ -83,7 +89,6 @@ public class Main {
         }
         return num;
     }
-
     public static int procurarElem(int valor, int[] v, int numeroElem) {
         boolean encontrou = false;
         int i = 0;
