@@ -10,8 +10,8 @@ public class Main {
         int[] projAtrib = new int[MAXESTUDANTES];
         int[] prefObtida = new int[MAXESTUDANTES];
         String[] nomeEst = new String[MAXESTUDANTES];
-        float[] mediaEst = new double[MAXESTUDANTES];
-        float[] pontEst = new double[MAXESTUDANTES];
+        float[] mediaEst = new float[MAXESTUDANTES];
+        float[] pontEst = new float[MAXESTUDANTES];
         int nEst = 0;
         int[] codProj = new int[MAXESTUDANTES];
         int[] ramoProj = new int[MAXESTUDANTES];
