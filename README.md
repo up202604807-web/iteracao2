@@ -123,4 +123,27 @@ public class Main {
         }
         return pontEst;
     }
+    public static boolean verificarEP(int[] ramoEst, int[] ramoProj, int i, int j) {
+        return ramoEst[i] == ramoProj[j];
+    }
+    public static int prioridades(int i, int j, int[] numEst, int[] ectsConc, float[] mediaEst, float[] pontEst) {
+        if (pontEst[j] > pontEst[i]) {
+            return j;
+        } else if (pontEst[j] < pontEst[i]) {
+            return i;
+        } else if (ectsConc[j] > ectsConc[i]) {
+            return j;
+        } else if (ectsConc[j] < ectsConc[i]) {
+            return i;
+        } else if (mediaEst[j] > mediaEst[i]) {
+            return j;
+        } else if (mediaEst[j] < mediaEst[i]) {
+            return i;
+        } else if (numEst[j] < numEst[i]) {
+            return j;
+        } else {
+            return i;
+        }
+    }
 }
+
