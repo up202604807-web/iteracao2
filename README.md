@@ -15,6 +15,7 @@ public class Main {
         int nEst = 0;
         int[] codProj = new int[MAXESTUDANTES];
         int[] ramoProj = new int[MAXESTUDANTES];
+        int[] ramoEst = new int[MAXESTUDANTES];
         int[] vagasTot = new int[MAXESTUDANTES];
         int[] vagasOcup = new int[MAXESTUDANTES];
         String[] descProj = new String[MAXESTUDANTES];
