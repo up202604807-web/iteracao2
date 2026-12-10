@@ -200,24 +200,6 @@ public class Main {
             return -1;
         }
     }
-    public static float[] calcEficacia(int[] ectsInsc, int[] ectsConc, int nEst) {
-        float[] eficacia = new float[nEst];
-        for (int i = 0; i < nEst; i++) {
-            if (ectsInsc[i] != 0) {
-                eficacia[i] = (float) ectsConc[i] / ectsInsc[i];
-            } else {
-                eficacia[i] = 0;
-            }
-        }
-        return eficacia;
-    }
-    public static float[] calcPA(float[] mediaEst, float[] eficacia, int nEst) {
-        float[] pontEst = new float[nEst];
-        for (int i = 0; i < nEst; i++) {
-            pontEst[i] = mediaEst[i] * eficacia[i];
-        }
-        return pontEst;
-    }
     public static boolean verificarEP(int[] ramoEst, int[] ramoProj, int i, int j) {
         return ramoEst[i] == ramoProj[j];
     }
