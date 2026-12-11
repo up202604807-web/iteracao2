@@ -21,12 +21,12 @@ public class Main {
         String[] nomeEst = new String[MAXESTUDANTES];
         float[] mediaEst = new float[MAXESTUDANTES];
         float[] pontEst = new float[MAXESTUDANTES];
-        int[] codProj = new int[MAXESTUDANTES];
-        String[] nomeProj = new String[MAXESTUDANTES];
-        int[] ramoProj = new int[MAXESTUDANTES];
-        int[] vagasDisp = new int[MAXESTUDANTES];
-        int[] vagasOcup = new int[MAXESTUDANTES];
-        int[][] prefs = new int[MAXESTUDANTES][5];
+        int[] codProj = new int[MAXPROJETOS];
+        String[] nomeProj = new String[MAXPROJETOS];
+        int[] ramoProj = new int[MAXPROJETOS];
+        int[] vagasDisp = new int[MAXPROJETOS];
+        int[] vagasOcup = new int[MAXPROJETOS];
+        int[][] prefs = new int[MAXPROJETOS][5];
         int opcao;
         boolean carregado = false;
         do {
