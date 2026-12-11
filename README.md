@@ -26,7 +26,7 @@ public class Main {
         int[] ramoProj = new int[MAXPROJETOS];
         int[] vagasDisp = new int[MAXPROJETOS];
         int[] vagasOcup = new int[MAXPROJETOS];
-        int[][] prefs = new int[MAXESTUDANTES][5];
+        int[][] prefs = new int[MAXESTUDANTES][MAXPREFS];
         int opcao;
         boolean carregado = false;
         do {
