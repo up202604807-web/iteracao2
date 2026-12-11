@@ -122,8 +122,8 @@ public class Main {
                     System.out.print("Informações dos estudantes inaválidas.");
                 }
             }
-            inE.close();
         }
+        inE.close();
         return total;
     }
     public static float calculoPA(float x, int y, int z) {
