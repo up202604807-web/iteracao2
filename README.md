@@ -9,7 +9,7 @@ public class Main {
     public static final int MAXPREFS = 5;
     public static final String PATH = "ficheiros/";
     public static final String FESTUDANTES = "estudantes.txt";
-    public static final String FPREFERENCIAS = "projetos.txt";
+    public static final String FPREFERENCIAS = "preferencias.txt";
     public static final String FPROJETOS = "projetos.txt";
     public static void main(String[] args) throws FileNotFoundException {
         int[] numEst = new int[MAXESTUDANTES];
