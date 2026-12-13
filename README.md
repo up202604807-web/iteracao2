@@ -121,7 +121,7 @@ public class Main {
         int i= 0;
         if (!FESTUDANTES.exists()) {
             System.out.print("Ficheiro " + FESTUDANTES + " não encontrado.\n");
-        } else{
+        } else {
             while (inE.hasNextLine()&& i<MAXESTUDANTES) {
                 String linha = inE.nextLine().trim();
                 if (!linha.isEmpty() && linha.charAt(0) != '#') {
@@ -606,14 +606,15 @@ public class Main {
     }
     public static void guardarResultados(int[] totais, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
         Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
-        for (int i = 0; i < totais[0]; i++){
+        for (int i = 0; i < numEstudantes; i++){
             saida.format("%d;%d;%d;%.2f%n", numEst[i], projAtrib[i], prefObtida[i], pontEst[i]);
         }
         saida.close();
         saida = new Formatter (new File (PATH + FPROJATUALIZADOS));
-        for (int j = 0; j < totais[1]; j++){
+        for (int j = 0; j < numProj; j++){
             saida.format("%d;%s;%d;%d;%d%n", codProj[j], nomeProj[j], ramoProj[j], vagasDisp[j] - vagasOcup[j], vagasOcup[j]);
         }
         saida.close();
+        System.out.print("\nResultados guardados em " + FATRIBUICOES + " e " + FPROJATUALIZADOS + ".\n");
     }
 }
