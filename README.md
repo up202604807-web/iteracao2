@@ -316,7 +316,7 @@ public class Main {
         } else {
             int[] ordem = criarOrdem(numEstudantes);
             ordenarPorSeriacao(ordem, numEst, ectsConc, mediaEst, pontEst);
-            System.out.print("Número;Nome;Ramo;Média;Eficácia;Pontuação");
+            System.out.print("Número;Nome;Ramo;Média;Eficácia;Pontuação\n");
             for (int k = 0; k < numEstudantes; k++) {
                 int i = ordem[k];
                 outprintEstudante(numEst[i], nomeEst[i], ramoEst[i], mediaEst[i], calculoEficacia(ectsConc[i], ectsInsc[i]), pontEst[i]);
