@@ -415,7 +415,7 @@ public class Main {
             }
         }
     }
-    public static void concultarNaoColocados(int numEstudantes, int[] numEst, String[] nomeEst,int[] projAtrib, float[] pontEst){
+    public static void consultarNaoColocados(int numEstudantes, int[] numEst, String[] nomeEst,int[] projAtrib, float[] pontEst){
         int[] idx = indices(numEstudantes);
         ordenarPorNumero(idx, numEst);
         System.out.print("\nESTUDANTES NÃO COLOCADOS");
