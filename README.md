@@ -206,7 +206,6 @@ public class Main {
         if(!ficheiro.exists()){
             System.out.print("Ficheiro " + FPROJETOS + " não encontrado.\n");
         }else{
-            Scanner inProj = new Scanner(new File(PATH + FPROJETOS));
             while (inProj.hasNextLine() && i<MAXPROJETOS) {
                 String linha = inProj.nextLine().trim();
                 if (!linha.isEmpty() && linha.charAt(0) != '#') {
