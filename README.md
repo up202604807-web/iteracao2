@@ -240,9 +240,9 @@ public class Main {
                 String[] dados = dividirLinha(linha);
                 if (validarPreferencias(linha, dados,numEstudantes, ramoEst, numEst, codProj, ramoProj, numProj)) {
                     for (int j = 1; j <= MAXPREFS; j++) {
-                        prefs[i][j - 1] = Integer.parseInt(dados[j]);
-                        System.out.print("Dados carregados.\n");
+                        prefs[i][j - 1] = Integer.parseInt(dados[j]);    
                     }
+                    System.out.print("Dados carregados.\n");
                     i++;
                 } else {
                     System.out.print("Preferências inválidas na linha.\n");
