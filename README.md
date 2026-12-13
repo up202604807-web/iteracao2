@@ -567,8 +567,8 @@ public class Main {
         }
         return idx;
     }
-    public static void consultarVagasDisponiveis(int numProj, int[] codProj, String[] nomeProj, int[] vagasDisp, int[] vagasOcup){
-        System.out.print("\n PROJETOS COM VAGAS DISPONÍVEIS");
+    public static void consultarVagasDisponiveis(int[] totais, int numProj, int[] codProj, String[] nomeProj, int[] vagasDisp, int[] vagasOcup){
+        System.out.print("\n PROJETOS COM VAGAS DISPONÍVEIS\n");
         System.out.printf("%-8s %-40s %s%n", "Código", "Designação", "Vagas livres");
         for(int j=0; j < numProj; j++){
             if (vagasOcup[j] < vagasDisp[j]){
