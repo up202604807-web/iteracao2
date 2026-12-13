@@ -204,21 +204,21 @@ public class Main {
     public static boolean validarProjetos(String linha, String[] dados, int[] codProj, int i) {
         boolean valido = false;
         if (i >= codProj.length) {
-            System.out.println("Capacidade máxima de projetos atingida  " + linha);
+            System.out.println("Capacidade máxima de projetos atingida na linha  " + linha);
         } else if (dados.length != 4) {
-            System.out.println("Erro: Número de campos inválido na linha " + linha);
+            System.out.println("Número de campos inválido na linha " + linha);
         } else if (!validarInt(dados[0]) || !validarInt(dados[2]) || !validarInt(dados[3])) {
-            System.out.println("Erro: Valor não inteiro na linha " + linha);
+            System.out.println("Valor não inteiro na linha " + linha);
         } else if (dados[1].isEmpty()) {
-            System.out.println("Erro: Designação vazia  " + linha);
+            System.out.println("Designação vazia na linha " + linha);
         } else if (Integer.parseInt(dados[0]) == 0) {
-            System.out.println("Erro: Código de projeto inválido na linha" + linha);
+            System.out.println("Código de projetos inválido na linha " + linha);
         } else if (pesquisarElemento(codProj, i, Integer.parseInt(dados[0])) >= 0) {
-            System.out.println("Erro: Código de projeto repetido av " + linha);
+            System.out.println("Código de projetos repetido na linha " + linha);
         } else if (Integer.parseInt(dados[2]) < 1) {
-            System.out.println("Erro: Ramo inválido na linha " + linha);
+            System.out.println("Ramo inválido na linha " + linha);
         } else if (Integer.parseInt(dados[3]) <= 0) {
-            System.out.println("Erro: O número de vagas deve ser superior a zero na linha " + linha);
+            System.out.println("O número de vagas deve ser superior a zero na linha " + linha);
         } else {
             valido = true;
         }
@@ -261,7 +261,7 @@ public class Main {
             int numero = Integer.parseInt(dados[0]);
             int j = pesquisarElemento(numEst, numEstudantes, numero);
             if (j < 0) {
-                System.out.print("Erro: preferências de estudante inexistente de numero" + numero);
+                System.out.print("Preferências de estudante inexistente de numero" + numero);
             } else {
                 validadas=preferenciasValidas(numero, dados, ramoEst[j], codProj, ramoProj, numProjetos);
             }
@@ -277,15 +277,15 @@ public class Main {
             if (pref != 0) {
                 int i= pesquisarElemento(codProj, numProjetos, pref);
                 if (i < 0) {
-                    System.out.print("Erro: estudante " + numero + " indicou o projeto inexistente " + pref);
+                    System.out.print("Estudante " + numero + " indicou o projeto inexistente " + pref);
                     valido= false;
                 }
                 if (ramoProj[i] != ramoEst) {
-                    System.out.print("Erro: estudante " + numero + " indicou o projeto " + pref + " de outro ramo.");
+                    System.out.print("Estudante " + numero + " indicou o projeto " + pref + " de outro ramo.");
                     valido= false;
                 }
                 if (preferenciaRepetida(dados, j, pref)) {
-                    System.out.print("Erro: estudante " + numero + " repetiu o projeto " + pref);
+                    System.out.print("Estudante " + numero + " repetiu o projeto " + pref);
                     valido= false;
                 }
             }
