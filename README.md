@@ -71,6 +71,7 @@ public class Main {
                 listarEstudantesPA(totais[0], numEst, nomeEst,ramoEst, ectsInsc, ectsConc, mediaEst, pontEst);
                 break;
             case 3:
+                listarProjetos(totais[1], codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
                 break;
             case 4:
                 break;
@@ -357,5 +358,32 @@ public class Main {
     }
     public static void outprintEstudante(int numero, String nome, int ramo, float media, float eficacia, float pontuacao) {
         System.out.printf("%d %s %d %.2f %.2f%% %.2f %n", numero, nome, ramo, media, eficacia * 100, pontuacao);
+    }
+     public static void listarProjetos(int numProjetos, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) {
+        if (numProjetos == 0) {
+            System.out.println("Não existem projetos carregados.");
+        } else {
+            int[] ordem = criarOrdem(numProjetos);
+            ordenarProjetosPorCodigo(ordem, codProj);
+            System.out.printf("%s %s %s %s %s %s%n", "Código", "Designação", "Ramo", "Vagas", "Ocupadas", "Disponíveis");
+            for (int k = 0; k < numProjetos; k++) {
+                int i= ordem[k];
+                outprintProjeto(codProj[i], nomeProj[i], ramoProj[i], vagasDisp[i], vagasOcup[i]);
+            }
+        }
+    }
+    public static void outprintProjeto(int codigo, String designacao, int ramo, int vagas, int ocupadas) {
+        System.out.printf("%d %s %d %d %d %d%n", codigo, designacao, ramo, vagas, ocupadas, vagas-ocupadas);
+    }
+    public static void ordenarProjetosPorCodigo(int[] indices, int[] codProj) {
+        for (int i = 0; i < indices.length - 1; i++) {
+            int menor = i;
+            for (int j = i + 1; j < indices.length; j++) {
+                if (codProj[indices[j]] < codProj[indices[menor]]) {
+                    menor = j;
+                }
+            }
+            trocar(indices, i, menor);
+        }
     }
 }
