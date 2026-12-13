@@ -60,7 +60,6 @@ public class Main {
                 "Digite a opção do menu:");
     }
     public static void interpretarOpcao(int opcao, int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup, int[][] prefs) throws FileNotFoundException {
-        int numEstudantes, numProjetos;
            int [] totais=new int[2];
         switch (opcao) {
             case 1:
