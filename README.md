@@ -136,7 +136,7 @@ public class Main {
                         mediaEst[i] = Float.parseFloat(dados[5]);
                         pontEst[i] = calculoPA(mediaEst[i], ectsConc[i], ectsInsc[i]);
                         projAtrib[i] = 0;
-                        System.out.print("Dados dos estudantes carregado.\n");
+                        System.out.print("Dados do estudante"+dados[0]+ "carregado.\n");
                         i++;
                     }
                 }
