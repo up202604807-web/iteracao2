@@ -145,8 +145,8 @@ public class Main {
             System.out.print("ECTS inscritos deve ser superior a zero na linha " + linha + "\n");
         } else if (Integer.parseInt(dados[4]) > Integer.parseInt(dados[3])) {
             System.out.print("ECTS concluídos superiores aos inscritos na linha" + linha + "\n");
-        } else if (Double.parseDouble(dados[5]) > 20) {
-            System.out.print("Média fora do intervalo 0-20 na linha" + linha + "\n");
+        } else if (Double.parseDouble(dados[5]) < 0 || Double.parseDouble(dados[5]) > 20) {
+            System.out.print("Média fora do intervalo 0-20 na linha " + linha + "\n");
         } else {
             valido = true;
         }
