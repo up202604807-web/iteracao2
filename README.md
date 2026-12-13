@@ -9,7 +9,7 @@ public class Main {
     public static final int MAXPREFS = 5;
     public static final String PATH = "ficheiros/";
     public static final String FESTUDANTES = "estudantes.txt";
-    public static final String FPREFERENCIAS = "projetos.txt";
+    public static final String FPREFERENCIAS = "preferencias.txt";
     public static final String FPROJETOS = "projetos.txt";
     public static void main(String[] args) throws FileNotFoundException {
         int[] numEst = new int[MAXESTUDANTES];
@@ -21,11 +21,11 @@ public class Main {
         String[] nomeEst = new String[MAXESTUDANTES];
         float[] mediaEst = new float[MAXESTUDANTES];
         float[] pontEst = new float[MAXESTUDANTES];
-        int[] codProj = new int[MAXESTUDANTES];
-        String[] nomeProj = new String[MAXESTUDANTES];
-        int[] ramoProj = new int[MAXESTUDANTES];
-        int[] vagasDisp = new int[MAXESTUDANTES];
-        int[] vagasOcup = new int[MAXESTUDANTES];
+        int[] codProj = new int[MAXPROJETOS];
+        String[] nomeProj = new String[MAXPROJETOS];
+        int[] ramoProj = new int[MAXPROJETOS];
+        int[] vagasDisp = new int[MAXPROJETOS];
+        int[] vagasOcup = new int[MAXPROJETOS];
         int[][] prefs = new int[MAXESTUDANTES][5];
         int opcao;
         boolean carregado = false;
@@ -120,8 +120,8 @@ public class Main {
                     i++;
                 }
             }
-            inE.close();
         }
+        inE.close();
         return i;
     }
     public static float calculoPA(float x, int y, int z) {
