@@ -559,39 +559,49 @@ public class Main {
             }
         }
     }
-    public static void apresentarEstatisticas(int numEstudantes, int numProj, int[] projAtrib, int[] prefObtida, int[] vagasDisp, int[] vagasOcup){
-        int[] distribuicao = new int[MAXPREFS];
-        int colocados = 0;
-        int totalVagas = 0;
-        int ocupadas = 0;
-        for (int i=0;i < numEstudantes; i++){
-            if (projAtrib[i] != 0){
-                colocados++;
-                distribuicao[prefObtida[i]-1]++;
-            }
-        }
-        for (int j = 0; j < numProj; j++){
-            totalVagas += vagasDisp[j];
-            ocupadas += vagasOcup[j];
-        }
-        System.out.print("\n ---------- ESTATÍSTICAS DAS ATRIBUIÇÕES ----------");
-        System.out.print("\n Total de estudantes:"+ numEstudantes);
-        System.out.print("\n Estudantes colocados:" + colocados);
-        System.out.print("\n Estudantes não colocados: " + (numEstudantes - colocados));
-        System.out.printf("\n Taxa de colocação: %.2f %%%n", 100.0 * colocados / Math.max(1, numEstudantes));
-        System.out.printf("Colocados na 1.ª preferência: %d (%.2f %% dos colocados)", distribuicao[0], 100.0 * distribuicao[0] / Math.max(1, colocados));
-        System.out.print("\n Total de vagas: " + totalVagas);
-        System.out.print("\n Vagas ocupadas: " + ocupadas);
-        System.out.printf("\n Taxa de ocupação: %.2f %%%n", 100.0 * ocupadas / Math.max(1, totalVagas));
-        System.out.print("\n Distribuição por preferência:");
-        for(int k = 0; k < MAXPREFS; k++){
-            System.out.printf("%d.ª preferência | ", k + 1);
-            for (int b = 0; b < distribuicao[k]; b++){
-                System.out.print("#");
-            }
-            System.out.print("\n" + distribuicao[k]);
+   public static void apresentarEstatisticas(int numEstudantes, int numProj, int[] projAtrib, int[] prefObtida, int[] vagasDisp, int[] vagasOcup) {
+    int[] distribuicao = new int[MAXPREFS];
+    int colocados = 0;
+    int totalVagas = 0;
+    int ocupadas = 0;
+    for (int i = 0; i < numEstudantes; i++) {
+        if (projAtrib[i] != 0) {
+            colocados++;
+            distribuicao[prefObtida[i] - 1]++;
         }
     }
+    for (int j = 0; j < numProj; j++) {
+        totalVagas = totalVagas + vagasDisp[j];
+        ocupadas = ocupadas + vagasOcup[j];
+    }
+    System.out.print("\n---------- ESTATÍSTICAS DAS ATRIBUIÇÕES ----------\n");
+    System.out.print("Total de estudantes: " + numEstudantes + "\n");
+    System.out.print("Estudantes colocados: " + colocados + "\n");
+    System.out.print("Estudantes não colocados: " + (numEstudantes - colocados) + "\n");
+    System.out.printf("Taxa de colocação: %.2f %%%n", 100.0 * colocados / Math.max(1, numEstudantes));
+    System.out.print("Total de vagas: " + totalVagas + "\n");
+    System.out.print("Vagas ocupadas: " + ocupadas + "\n");
+    System.out.printf("Taxa de ocupação: %.2f %%%n", 100.0 * ocupadas / Math.max(1, totalVagas));
+    System.out.printf("Colocados na 1.ª preferência: %d (%.2f %% dos colocados)%n", distribuicao[0], 100.0 * distribuicao[0] / Math.max(1, colocados));
+    System.out.print("\nDistribuição por preferência:\n");
+    for (int k = 0; k < MAXPREFS; k++) {
+        System.out.print((k + 1) + ".ª preferência: " + distribuicao[k] + "\n");
+    }
+    System.out.print("\n");
+    imprimirGrafico(distribuicao);
+}
+public static void imprimirGrafico(int[] distribuicao) {
+    for (int k = 0; k < distribuicao.length; k++) {
+        System.out.print((k + 1) + ".ª preferência | ");
+        for (int b = 0; b < distribuicao[k]; b++) {
+            System.out.print("#");
+        }
+        if (distribuicao[k] > 0) {
+            System.out.print(" ");
+        }
+        System.out.print(distribuicao[k] + "\n");
+    }
+}
     public static void guardarResultados(int numEstudantes, int numProj, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
         Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
         for (int i = 0; i < numEstudantes; i++){
