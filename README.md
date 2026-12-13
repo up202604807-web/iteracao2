@@ -262,7 +262,6 @@ public class Main {
         if (!ficheiro.exists()) {
             System.out.print("Ficheiro " + FPREFERENCIAS + " não encontrado.\n");
         } else {
-            Scanner inPref = new Scanner(f);
             while (inPref.hasNextLine()) {
                 String linha = inPref.nextLine().trim();
                 if (!linha.isEmpty() && linha.charAt(0) != '#') {
