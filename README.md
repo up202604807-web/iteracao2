@@ -570,7 +570,7 @@ public class Main {
         System.out.print("\n Estudantes colocados:" + colocados);
         System.out.print("\n Estudantes não colocados: " + (numEstudantes - colocados));
         System.out.printf("\n Taxa de colocação: %.2f %%%n", 100.0 * colocados / Math.max(1, numEstudantes));
-        System.out.printf("Colocados na 1.ª preferência: %d (%.2f %% dos colocados)%n", distribuicao[0], 100.0 * distribuicao[0] / Math.max(1, colocados));
+        System.out.printf("Colocados na 1.ª preferência: %d (%.2f %% dos colocados)", distribuicao[0], 100.0 * distribuicao[0] / Math.max(1, colocados));
         System.out.print("\n Distribuição por preferência:");
         for(int k = 0; k < MAXPREFS; k++){
             System.out.printf("%d.ª preferência | ", k + 1);
