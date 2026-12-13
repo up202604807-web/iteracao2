@@ -216,7 +216,7 @@ public class Main {
                         ramoProj[i] = Integer.parseInt(dados[2]);
                         vagasDisp[i] = Integer.parseInt(dados[3]);
                         vagasOcup[i] = 0;
-                        System.out.print("Dados dos projetos carregado.\n");
+                         System.out.print("Dados do projeto"+ dados[0]+ "carregado.\n");
                         i++;
                     } else {
                         System.out.print("Dados dos projetos inválidos.\n");
