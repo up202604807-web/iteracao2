@@ -248,7 +248,7 @@ public class Main {
         inPref.close();
     }
     public static boolean validarPreferencias(String linha,String[] dados,int numEstudantes, int[] ramoEst, int[] numEst, int[]codProj, int[]ramoProj, int numProjetos){
-        int k=1; boolean valido=true; boolean validadas=true;
+        int k=0; boolean valido=true; boolean validadas=true;
         if (dados.length != MAXPREFS + 1) {
             System.out.print("Número de campos inválido na linha " + linha + "\n");
         }
