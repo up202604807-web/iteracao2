@@ -72,6 +72,7 @@ public class Main {
                 totais[0] = carregarDadosEstudantes(numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib);
                 totais[1] = carregarDadosProjetos(codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
                 carregarPreferencias(prefs, totais[0], totais[1], ramoEst,numEst, codProj, ramoProj);
+                reiniciarAtribuicoes(totais[0], totais[1], projAtrib, prefObtida, vagasOcup);
                 break;
             case 2:
                 listarEstudantesPA(totais[0], numEst, nomeEst,ramoEst, ectsInsc, ectsConc, mediaEst, pontEst);
