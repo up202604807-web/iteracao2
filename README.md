@@ -61,14 +61,15 @@ public class Main {
     }
     public static void interpretarOpcao(int opcao, int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup, int[][] prefs) throws FileNotFoundException {
         int numEstudantes, numProjetos;
+           int [] totais=new int[2];
         switch (opcao) {
             case 1:
-                numEstudantes = carregarDadosEstudantes(numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib);
-                numProjetos = carregarDadosProjetos(codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
-                carregarPreferencias(prefs, numEstudantes, numProjetos, ramoEst,numEst, codProj, ramoProj);
+                totais[0] = carregarDadosEstudantes(numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib);
+                totais[1] = carregarDadosProjetos(codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
+                carregarPreferencias(prefs, totais[0], totais[1], ramoEst,numEst, codProj, ramoProj);
                 break;
             case 2:
-                break;
+                listarEstudantesPA(totais[0], numEst, nomeEst,ramoEst, ectsInsc, ectsConc, mediaEst, pontEst);
             case 3:
                 break;
             case 4:
