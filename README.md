@@ -204,7 +204,7 @@ public class Main {
     public static boolean validarProjetos(String linha, String[] dados, int[] codProj, int i) {
         boolean valido = false;
         if (i >= codProj.length) {
-            System.out.println("Capacidade máxima de projetos atingida na linha  " + linha + "\n");
+            System.out.print("Capacidade máxima de projetos atingida na linha  " + linha + "\n");
         } else if (dados.length != 4) {
             System.out.print("Número de campos inválido na linha " + linha + "\n");
         } else if (!validarInt(dados[0]) || !validarInt(dados[2]) || !validarInt(dados[3])) {
