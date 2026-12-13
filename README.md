@@ -249,7 +249,7 @@ public class Main {
         return valido;
     }
     public static void carregarPreferencias(int[][] prefs, int numEstudantes, int numProj, int[] ramoEst, int []numEst, int[] codProj, int[] ramoProj) throws FileNotFoundException {
-     for (int i = 0; i < totais[0]; i++) {
+     for (int i = 0; i < numEstudantes; i++) {
         for (int j = 0; j < MAXPREFS; j++) {
             prefs[i][j] = 0;
         }
