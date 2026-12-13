@@ -44,6 +44,8 @@ public class Main {
                 } else {
                     interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs, totais);
                 }
+            } else if (opcao != 0) {
+                System.out.print("Opção inválida.\n"); 
             }
         } while (opcao != 0);
     }
