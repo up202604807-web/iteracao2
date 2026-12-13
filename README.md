@@ -266,7 +266,7 @@ public class Main {
                 if (!linha.isEmpty() && linha.charAt(0) != '#') {
                     String[] dados = dividirLinha(linha);
 
-                    if (validarPreferencias(linha, dados, totais, ramoEst, numEst, codProj, ramoProj)) {
+                    if (validarPreferencias(linha, dados, ramoEst, numEst, codProj, ramoProj, totais)) {
                         int i = pesquisarElemento(numEst, totais[0], Integer.parseInt(dados[0]));
                         for (int j = 1; j <= MAXPREFS; j++) {
                             prefs[i][j - 1] = Integer.parseInt(dados[j]);
