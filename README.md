@@ -57,7 +57,7 @@ public class Main {
                 "2 - Listar estudantes por pontuação\n" +
                 "3 - Listar projetos\n" +
                 "4 - Listar projetos por procura\n" +
-                "5 - Executar atribuiçãode projetos\n" +
+                "5 - Executar atribuição de projetos\n" +
                 "6 - Consultar estudantes colocados\n" +
                 "7 - Consultar estudantes não colocados\n" +
                 "8 - Consultar projetos com vagas disponíveis\n" +
