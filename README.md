@@ -390,4 +390,104 @@ public class Main {
             trocar(indices, i, menor);
         }
     }
+     public static void ordenarPorNumero(int[] idx, int[] numEst){
+        for (int i = 0; i < idx.length - 1; i++){
+            for(int j = i + 1; j < idx.length; j++){
+                if(numEst[idx[j]] < numEst[idx[i]]){
+                    int temp= idx[i];
+                    idx[i] = idx[j];
+                    idx[j] = temp;
+                }
+            }
+        }
+    }
+    public static void consultarColocados(int numEstudantes, int[] numEst, String[] nomeEst, int[] projAtrib, int[] prefObtida, float[] pontEst){
+        int[] idx = indices(numEstudantes);
+        ordenarPorNumero(idx, numEst);
+        System.out.print("\nESTUDANTES COLOCADOS");
+        System.out.printf("%-10s %-22s %-9s %-12s %s%n","Número", "Nome","Projeto","Preferência", "Pontuação");
+            for( int k = 0; k < numEstudantes; k++){
+            int i=idx[k];
+            if(projAtrib[i]!=0){
+                System.out.printf("%-10d %-22s %-9d %-12s %.2f%n", numEst[i], nomeEst[i], projAtrib[i], prefObtida[i]+".ª",pontEst[i]);
+            }
+        }
+    }
+    public static void concultarNaoColocados(int numEstudantes, int[] numEst, String[] nomeEst,int[] projAtrib, float[] pontEst){
+        int[] idx = indices(numEstudantes);
+        ordenarPorNumero(idx, numEst);
+        System.out.print("\nESTUDANTES NÃO COLOCADOS");
+        System.out.printf("%-10s %-22s %s%n", "Número", "Nome", "Pontuação");
+        for( int k = 0; k < numEstudantes; k++) {
+            int i = idx[k];
+            if (projAtrib[i] != 0) {
+                System.out.printf("%-10d %-22s  %.2f%n", numEst[i], nomeEst[i], pontEst[i]);
+            }
+        }
+    }
+    public static int[] ordenarProjetos(int numProj, int[] codProj, int[] chave){
+        int[] idx = indices(numProj);
+        for(int i = 0; i < numProj - 1; i++){
+            for(int j = i + 1; j < numProj; j++){
+                boolean maiorChave = chave[idx[j]] > chave[idx[i]];
+                boolean empate = chave[idx[j]] == chave[idx[i]] && codProj[idx[j]] < codProj[idx[i]];
+                if (maiorChave || empate){
+                    int temp = idx[i];
+                    idx[i] = idx[j];
+                    idx[j] = temp;
+                }
+            }
+        }
+        return idx;
+    }
+    public static void consultarVagasDisponiveis(int numProj, int[] codProj, String[] nomeProj, int[] vagasDisp, int[] vagasOcup){
+        System.out.print("\n PROJETOS COM VAGAS DISPONÍVEIS");
+        System.out.printf("%-8s %-40s %s%n", "Código", "Designação", "Vagas livres");
+        for(int j=0; j < numProj; j++){
+            if (vagasOcup[j] < vagasDisp[j]){
+                System.out.printf("%-8d %40s %12%n", codProj[j], nomeProj[j], vagasDisp[j] - vagasOcup[j]);
+            }
+        }
+    }
+    public static void apresentarEstatisticas(int numEstudantes, int numProj, int[] projAtrib, int[] prefObtida, int[] vagasDisp, int[] vagasOcup){
+        int[] distribuicao = new int[MAXPREFS];
+        int colocados = 0;
+        int totalVagas = 0;
+        int ocupadas = 0;
+        for (int i=0;i < numEstudantes; i++){
+            if (projAtrib[i] != 0){
+                colocados++;
+                distribuicao[prefObtida[i]-1]++;
+            }
+        }
+        for (int j = 0; j < numProj; j++){
+            totalVagas += vagasDisp[j];
+            ocupadas += vagasOcup[j];
+        }
+        System.out.print("\n ---------- ESTATÍSTICAS DAS ATRIBUIÇÕES ----------");
+        System.out.print("\n Total de estudantes:"+ numEstudantes);
+        System.out.print("\n Estudantes colocados:" + colocados);
+        System.out.print("\n Estudantes não colocados: " + (numEstudantes - colocados));
+        System.out.printf("\n Taxa de colocação: %.2f %%%n", 100.0 * colocados / Math.max(1, numEstudantes));
+        System.out.printf("Colocados na 1.ª preferência: %d (%.2f %% dos colocados)%n", distribuicao[0] / Math.max(1, colocados));
+        System.out.print("\n Distribuição por preferência:");
+        for(int k = 0; k < MAXPREFS; k++){
+            System.out.printf("%d.ª preferência | ", k + 1);
+            for (int b = 0; b < distribuicao[k]; b++){
+                System.out.print("#");
+            }
+            System.out.print("\n" + distribuicao[k]);
+        }
+    }
+    public static void guardarResultados(int numEstudantes, int numProj, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
+        Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
+        for (int i = 0; i < numEstudantes; i++){
+            saida.format("%d;%d;%d;%.2f%n", numEst[i], projAtrib[i], prefObtida[i], pontEst[i]);
+        }
+        saida.close();
+        saida = new Formatter (new File (PATH + FPROJATUALIZADOS));
+        for (int j = 0; j < numProj; j++){
+            saida.format("%d;%s;%d;%d;%d%n", codProj[j], nomeProj[j], ramoProj[j], vagasDisp[j] - vagasOcup[j], vagasOcup[j]);
+        }
+    }
 }
