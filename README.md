@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Formatter;
 import java.util.Scanner;
+import java.util.Locale;
 public class Main {
     static Scanner ler = new Scanner(System.in);
     public static final int MAXESTUDANTES = 100;
@@ -14,6 +15,7 @@ public class Main {
     public static final String FATRIBUICOES = "atribuicoes.txt";
     public static final String FPROJATUALIZADOS = "projetos_atualizados.txt";
     public static void main(String[] args) throws FileNotFoundException {
+        Locale.setDefault(Locale.US);
         int[] numEst = new int[MAXESTUDANTES];
         int[] ramoEst = new int[MAXESTUDANTES];
         int[] ectsInsc = new int[MAXESTUDANTES];
