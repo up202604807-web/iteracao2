@@ -356,6 +356,6 @@ public class Main {
         }
     }
     public static void outprintEstudante(int numero, String nome, int ramo, float media, float eficacia, float pontuacao) {
-        System.out.printf(Locale.US, "%d %s %d %.2f %.2f%% %.2f %n", numero, nome, ramo, media, eficacia * 100, pontuacao);
+        System.out.printf("%d %s %d %.2f %.2f%% %.2f %n", numero, nome, ramo, media, eficacia * 100, pontuacao);
     }
 }
