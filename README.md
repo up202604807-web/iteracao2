@@ -253,6 +253,8 @@ public class Main {
         int k=0; boolean valido=true; boolean validadas=true;
         if (dados.length != MAXPREFS + 1) {
             System.out.print("Número de campos inválido na linha " + linha + "\n");
+            valido = false;      
+            validadas = false;
         }
         else {
             while (valido && k < dados.length) {
@@ -264,11 +266,13 @@ public class Main {
             int j = pesquisarElemento(numEst, numEstudantes, numero);
             if (j < 0) {
                 System.out.print("Preferências de estudante inexistente de numero" + numero + "\n");
+                validadas = false;
             } else {
                 validadas=preferenciasValidas(numero, dados, ramoEst[j], codProj, ramoProj, numProjetos);
             }
         }else{
             System.out.print("Valor não inteiro na linha " + linha + "\n");
+            validadas = false;
         }
         return validadas;
     }
