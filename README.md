@@ -615,7 +615,7 @@ public class Main {
         }
         saida.close();
         saida = new Formatter (ficheiroProjetos);
-        for (int j = 0; j < totais[2]; j++){
+        for (int j = 0; j < totais[1]; j++){
             saida.format("%d;%s;%d;%d;%d%n", codProj[j], nomeProj[j], ramoProj[j], vagasDisp[j] - vagasOcup[j], vagasOcup[j]);
         }
         saida.close();
