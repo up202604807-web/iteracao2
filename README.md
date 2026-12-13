@@ -621,7 +621,7 @@ public static void imprimirGrafico(int[] distribuicao) {
 }
     public static void guardarResultados(int [] totais, int numEstudantes, int numProj, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
         Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
-        for (int i = 0; i < totais[0]; i++){
+        for (int i = 0; i < numEstudantes; i++){
             saida.format(Locale.US, "%d;%d;%d;%.2f%n", numEst[i], projAtrib[i], prefObtida[i], pontEst[i]);
         }
         saida.close();
@@ -630,6 +630,6 @@ public static void imprimirGrafico(int[] distribuicao) {
             saida.format("%d;%s;%d;%d;%d%n", codProj[j], nomeProj[j], ramoProj[j], vagasDisp[j] - vagasOcup[j], vagasOcup[j]);
         }
         saida.close();
-        System.out.print("\n Resultados guardados em" + FATRIBUICOES + "e" + FPROJATUALIZADOS + ".\n");
+        System.out.print("\nResultados guardados em " + FATRIBUICOES + " e " + FPROJATUALIZADOS + ".\n");
     }
 }
