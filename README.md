@@ -36,13 +36,13 @@ public class Main {
             menu();
             opcao = ler.nextInt();
             if (opcao == 1) {
-                interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs);
+                interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs, totais);
                 carregado = true;
             } else if (opcao >= 2 && opcao <= 10) {
                 if (!carregado) {
                     System.out.print("Precisa de carregar os dados nos ficheiros. Seleciona a opção 1 do menu.\n");
                 } else {
-                    interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs);
+                    interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs, totais);
                 }
             }
         } while (opcao != 0);
