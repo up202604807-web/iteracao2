@@ -11,6 +11,8 @@ public class Main {
     public static final String FESTUDANTES = "estudantes.txt";
     public static final String FPREFERENCIAS = "preferencias.txt";
     public static final String FPROJETOS = "projetos.txt";
+    public static final String FATRIBUICOES = "atribuicoes.txt";
+    public static final String FPROJATUALIZADOS = "projetos_atualizados.txt";
     public static void main(String[] args) throws FileNotFoundException {
         int[] numEst = new int[MAXESTUDANTES];
         int[] ramoEst = new int[MAXESTUDANTES];
