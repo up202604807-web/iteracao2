@@ -118,6 +118,9 @@ public class Main {
     }
     public static int carregarDadosEstudantes(int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib) throws FileNotFoundException {
         Scanner inE = new Scanner(new File(PATH + FESTUDANTES));
+        if (!FESTUDANTES.exists()) {
+        System.out.print("Ficheiro " + FESTUDANTES + " não encontrado.\n");
+    } else{
         int i= 0;
         while (inE.hasNextLine()&& i<MAXESTUDANTES) {
             String linha = inE.nextLine().trim();
@@ -135,6 +138,7 @@ public class Main {
                     System.out.print("Dados dos estudantes carregado.\n");
                     i++;
                 }
+            }
             }
         }
         inE.close();
@@ -196,6 +200,9 @@ public class Main {
     }
     public static int carregarDadosProjetos(int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException {
         int i = 0;
+        if(!FPROJETOS.exists()){
+         System.out.print("Ficheiro " + FPROJETOS + " não encontrado.\n");
+        }else{
         Scanner inProj = new Scanner(new File(PATH + FPROJETOS));
         while (inProj.hasNextLine() && i<MAXPROJETOS) {
                 String linha = inProj.nextLine().trim();
@@ -213,6 +220,7 @@ public class Main {
                         System.out.print("Dados dos projetos inválidos.\n");
                     }
                 }
+            }
         }
         inProj.close();
         return i;
@@ -241,26 +249,32 @@ public class Main {
         return valido;
     }
     public static void carregarPreferencias(int[][] prefs, int numEstudantes, int numProj, int[] ramoEst, int []numEst, int[] codProj, int[] ramoProj) throws FileNotFoundException {
-    if (numEstudantes > MAXESTUDANTES) {
-        System.out.print("Número máximo de estudantes atingido no ficheiro de preferências.\n");
-    }
-    Scanner inPref = new Scanner(new File(PATH + FPREFERENCIAS));
-    while (inPref.hasNextLine()) {
-        String linha = inPref.nextLine().trim();
-        if (!linha.isEmpty() && linha.charAt(0) != '#') {
-            String[] dados = dividirLinha(linha);
-            if (validarPreferencias(linha, dados, numEstudantes, ramoEst, numEst, codProj, ramoProj, numProj)) {
-                int i = pesquisarElemento(numEst, numEstudantes, Integer.parseInt(dados[0]));
-                for (int j = 1; j <= MAXPREFS; j++) {
-                    prefs[i][j - 1] = Integer.parseInt(dados[j]);
-                }
-                System.out.print("Dados carregados.\n");
-            } else {
-                System.out.print("Preferências inválidas na linha.\n");
-            }
+     for (int i = 0; i < totais[0]; i++) {
+        for (int j = 0; j < MAXPREFS; j++) {
+            prefs[i][j] = 0;
         }
     }
-    inPref.close();
+    File f = new File(PATH + FPREFERENCIAS);
+    if (!f.exists()) {
+        System.out.print("Ficheiro " + FPREFERENCIAS + " não encontrado.\n");
+    } else {
+        Scanner inPref = new Scanner(f);
+        while (inPref.hasNextLine()) {
+            String linha = inPref.nextLine().trim();
+            if (!linha.isEmpty() && linha.charAt(0) != '#') {
+                String[] dados = dividirLinha(linha);
+                // a validação já imprime o erro concreto, por isso não há "else"
+                if (validarPreferencias(linha, dados, totais, ramoEst, numEst, codProj, ramoProj)) {
+                    int i = pesquisarElemento(numEst, totais[0], Integer.parseInt(dados[0]));
+                    for (int j = 1; j <= MAXPREFS; j++) {
+                        prefs[i][j - 1] = Integer.parseInt(dados[j]);
+                    }
+                }
+            }
+        }
+        inPref.close();
+        System.out.print("Preferências carregadas.\n");
+    }
 }
     public static boolean validarPreferencias(String linha,String[] dados,int numEstudantes, int[] ramoEst, int[] numEst, int[]codProj, int[]ramoProj, int numProjetos){
         int k=0; boolean valido=true; boolean validadas=true;
