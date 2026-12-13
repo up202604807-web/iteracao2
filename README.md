@@ -46,17 +46,17 @@ public class Main {
     }
     public static void menu() {
         System.out.print("----------ATRIBUIÇÃO DE PROJETOS DE ESTÁGIO ----------\n" +
-                "1 -Carregar dados dos ficheiros\n" +
+                "1 - Carregar dados dos ficheiros\n" +
                 "2 - Listar estudantes por pontuação\n" +
                 "3 - Listar projetos\n" +
                 "4 - Listar projetos por procura\n" +
-                "5 -Executar atribuiçãode projetos\n" +
-                "6 -Consultar estudantes colocados\n" +
-                "7 -Consultar estudantes não colocados\n" +
-                "8 -Consultar projetos com vagas disponíveis\n" +
-                "9 -Apresentar estatísticas\n" +
-                "10 -Guardar resultados em ficheiros\n" +
-                "0 -Sair\n" +
+                "5 - Executar atribuiçãode projetos\n" +
+                "6 - Consultar estudantes colocados\n" +
+                "7 - Consultar estudantes não colocados\n" +
+                "8 - Consultar projetos com vagas disponíveis\n" +
+                "9 - Apresentar estatísticas\n" +
+                "10 - Guardar resultados em ficheiros\n" +
+                "0 - Sair\n" +
                 "Digite a opção do menu:");
     }
     public static void interpretarOpcao(int opcao, int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup, int[][] prefs) throws FileNotFoundException {
