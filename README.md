@@ -546,7 +546,7 @@ public class Main {
         System.out.printf("%-8s %-40s %s%n", "Código", "Designação", "Vagas livres");
         for(int j=0; j < numProj; j++){
             if (vagasOcup[j] < vagasDisp[j]){
-                System.out.printf("%-8d %40s %12%n", codProj[j], nomeProj[j], vagasDisp[j] - vagasOcup[j]);
+                System.out.printf("%-8d %40s %12d%n", codProj[j], nomeProj[j], vagasDisp[j] - vagasOcup[j]);
             }
         }
     }
