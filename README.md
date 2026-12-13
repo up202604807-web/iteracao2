@@ -85,6 +85,7 @@ public class Main {
                 break;
             case 5:
                 executarAtribuicao(totais, prefs, numEst, ectsConc, mediaEst, pontEst, codProj, vagasDisp, vagasOcup, projAtrib, prefObtida);
+                System.out.println("Atribuição de projetos concluída com sucesso.");
                 break;
             case 6:
                 consultarColocados(totais, numEst, nomeEst, projAtrib, prefObtida, pontEst);
