@@ -9,7 +9,7 @@ public class Main {
     public static final int MAXPREFS = 5;
     public static final String PATH = "ficheiros/";
     public static final String FESTUDANTES = "estudantes.txt";
-    public static final String FPREFERENCIAS = "preferencias.txt";
+    public static final String FPREFERENCIAS = "projetos.txt";
     public static final String FPROJETOS = "projetos.txt";
     public static void main(String[] args) throws FileNotFoundException {
         int[] numEst = new int[MAXESTUDANTES];
@@ -21,12 +21,12 @@ public class Main {
         String[] nomeEst = new String[MAXESTUDANTES];
         float[] mediaEst = new float[MAXESTUDANTES];
         float[] pontEst = new float[MAXESTUDANTES];
-        int[] codProj = new int[MAXPROJETOS];
-        String[] nomeProj = new String[MAXPROJETOS];
-        int[] ramoProj = new int[MAXPROJETOS];
-        int[] vagasDisp = new int[MAXPROJETOS];
-        int[] vagasOcup = new int[MAXPROJETOS];
-        int[][] prefs = new int[MAXESTUDANTES][MAXPREFS];
+        int[] codProj = new int[MAXESTUDANTES];
+        String[] nomeProj = new String[MAXESTUDANTES];
+        int[] ramoProj = new int[MAXESTUDANTES];
+        int[] vagasDisp = new int[MAXESTUDANTES];
+        int[] vagasOcup = new int[MAXESTUDANTES];
+        int[][] prefs = new int[MAXESTUDANTES][5];
         int opcao;
         boolean carregado = false;
         do {
@@ -60,12 +60,12 @@ public class Main {
                 "Digite a opção do menu:");
     }
     public static void interpretarOpcao(int opcao, int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup, int[][] prefs) throws FileNotFoundException {
-        int numEstudantes, numProj;
+        int numEstudantes, numProjetos;
         switch (opcao) {
             case 1:
                 numEstudantes = carregarDadosEstudantes(numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib);
-                numProj = carregarDadosProjetos(codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
-                carregarPreferencias(prefs, numEstudantes);
+                numProjetos = carregarDadosProjetos(codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
+                carregarPreferencias(prefs, numEstudantes, numProjetos, ramoEst,numEst, codProj, ramoProj);
                 break;
             case 2:
                 break;
@@ -102,75 +102,144 @@ public class Main {
     }
     public static int carregarDadosEstudantes(int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib) throws FileNotFoundException {
         Scanner inE = new Scanner(new File(PATH + FESTUDANTES));
-        int total = 0;
-        while (inE.hasNextLine()&& total<MAXESTUDANTES) {
+        int i= 0;
+        while (inE.hasNextLine()&& i<MAXESTUDANTES) {
             String linha = inE.nextLine().trim();
             if (!linha.isEmpty() && linha.charAt(0) != '#') {
                 String[] dados = dividirLinha(linha);
-                if (validarEstudante()) {
-                    numEst[total] = Integer.parseInt(dados[0]);
-                    nomeEst[total] = dados[1];
-                    ramoEst[total] = Integer.parseInt(dados[2]);
-                    ectsInsc[total] = Integer.parseInt(dados[3]);
-                    ectsConc[total] = Integer.parseInt(dados[4]);
-                    mediaEst[total] = Float.parseFloat(dados[5]);
-                    pontEst[total] = calculoPA(mediaEst[total], ectsConc[total], ectsInsc[total]);
-                    projAtrib[total] = 0;
+                if (validarEstudante(linha, dados, numEst, i)) {
+                    numEst[i] = Integer.parseInt(dados[0]);
+                    nomeEst[i] = dados[1];
+                    ramoEst[i] = Integer.parseInt(dados[2]);
+                    ectsInsc[i] = Integer.parseInt(dados[3]);
+                    ectsConc[i] = Integer.parseInt(dados[4]);
+                    mediaEst[i] = Float.parseFloat(dados[5]);
+                    pontEst[i] = calculoPA(mediaEst[i], ectsConc[i], ectsInsc[i]);
+                    projAtrib[i] = 0;
                     System.out.print("Dados dos estudantes carregado.");
-                    total++;
-                } else {
-                    System.out.print("Informações dos estudantes inaválidas.");
+                    i++;
                 }
             }
+            inE.close();
         }
-        inE.close();
-        return total;
+        return i;
     }
     public static float calculoPA(float x, int y, int z) {
         return x * ((float) y / z);
     }
-    public static boolean validarEstudante() {}
+    public static boolean validarEstudante(String linha, String[] dados, int[] numEst, int i) {
+        boolean valido = false;
+        if (i >= numEst.length) {
+            System.out.print("Capacidade máxima de estudantes atingida na linha" + linha);
+        } else if (dados.length != 6) {
+            System.out.print("Número de informações inválido na linha " + linha);
+        } else if (!validarInt(dados[0]) || !validarInt(dados[2]) || !validarInt(dados[3]) || !validarInt(dados[4]) ) {
+            System.out.print("Valor numérico inválido na linha " + linha);
+        } else if (dados[1].isEmpty()) {
+            System.out.print("Nome vazio na linha" + linha);
+        } else if (pesquisarElemento(numEst, i, Integer.parseInt(dados[0]))>=0) {
+            System.out.print("Número de estudante repetido na linha " + linha);
+        } else if (Integer.parseInt(dados[2]) < 1) {
+            System.out.print("Ramo inválido na linha" + linha);
+        } else if (Integer.parseInt(dados[3]) <= 0) {
+            System.out.print("ECTS inscritos deve ser superior a zero na linha " + linha);
+        } else if (Integer.parseInt(dados[4]) > Integer.parseInt(dados[3])) {
+            System.out.print("ECTS concluídos superiores aos inscritos na linha" + linha);
+        } else if (Double.parseDouble(dados[5]) > 20) {
+            System.out.print("Média fora do intervalo 0-20 na linha" + linha);
+        } else {
+            valido = true;
+        }
+        return valido;
+    }
+     public static boolean validarInt(String dado){
+        boolean valido=true;
+        int i=0;
+        if(dado.isEmpty() || dado.length() > 9){
+            valido=false;
+        }else {
+            while (valido && i < dado.length()) {
+                if (dado.charAt(i) < '0' || dado.charAt(i) > '9') {
+                    valido = false;
+                }
+                i++;
+            }
+        }
+        return valido;
+     }
+    public static int pesquisarElemento(int[] dados, int i, int dado){
+        int k = -1;
+        int j = 0;
+        while (k < 0 && j < i) {
+            if (dados[j] == dado) {
+                k= j;
+            }
+            j++;
+        }
+        return k;
+    }
     public static int carregarDadosProjetos(int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException {
-        int total = 0;
+        int i = 0;
         Scanner inProj = new Scanner(new File(PATH + FPROJETOS));
-        while (inProj.hasNextLine() && total<MAXPROJETOS) {
+        while (inProj.hasNextLine() && i<MAXPROJETOS) {
                 String linha = inProj.nextLine().trim();
                 if (!linha.isEmpty() && linha.charAt(0) != '#') {
                     String[] dados = dividirLinha(linha);
-                    if (validarProjetos()) {
-                        codProj[total] = Integer.parseInt(dados[0]);
-                        nomeProj[total] = dados[1];
-                        ramoProj[total] = Integer.parseInt(dados[2]);
-                        vagasDisp[total] = Integer.parseInt(dados[3]);
-                        vagasOcup[total] = 0;
+                    if (validarProjetos(linha,dados, codProj,i)) {
+                        codProj[i] = Integer.parseInt(dados[0]);
+                        nomeProj[i] = dados[1];
+                        ramoProj[i] = Integer.parseInt(dados[2]);
+                        vagasDisp[i] = Integer.parseInt(dados[3]);
+                        vagasOcup[i] = 0;
                         System.out.print("Dados dos projetos carregado.");
-                        total++;
+                        i++;
                     } else {
                         System.out.print("Dados dos projetos inválidos.");
                     }
                 }
         }
         inProj.close();
-        return total;
+        return i;
     }
-    public static boolean validarProjetos() {
+    public static boolean validarProjetos(String linha, String[] dados, int[] codProj, int i) {
+        boolean valido = false;
+        if (i >= codProj.length) {
+            System.out.println("Capacidade máxima de projetos atingida  " + linha);
+        } else if (dados.length != 4) {
+            System.out.println("Erro: Número de campos inválido na linha " + linha);
+        } else if (!validarInt(dados[0]) || !validarInt(dados[2]) || !validarInt(dados[3])) {
+            System.out.println("Erro: Valor não inteiro na linha " + linha);
+        } else if (dados[1].isEmpty()) {
+            System.out.println("Erro: Designação vazia  " + linha);
+        } else if (Integer.parseInt(dados[0]) == 0) {
+            System.out.println("Erro: Código de projeto inválido na linha" + linha);
+        } else if (pesquisarElemento(codProj, i, Integer.parseInt(dados[0])) >= 0) {
+            System.out.println("Erro: Código de projeto repetido av " + linha);
+        } else if (Integer.parseInt(dados[2]) < 1) {
+            System.out.println("Erro: Ramo inválido na linha " + linha);
+        } else if (Integer.parseInt(dados[3]) <= 0) {
+            System.out.println("Erro: O número de vagas deve ser superior a zero na linha " + linha);
+        } else {
+            valido = true;
+        }
+        return valido;
     }
-    public static void carregarPreferencias(int[][] prefs, int numEstudantes) throws FileNotFoundException {
+    public static void carregarPreferencias(int[][] prefs, int numEstudantes, int numProj, int[] ramoEst, int []numEst, int[] codProj, int[] ramoProj) throws FileNotFoundException {
         if (numEstudantes > MAXESTUDANTES) {
             System.out.print("Número máximo de estudantes atingido no ficheiro de preferências.");
         }
         Scanner inPref = new Scanner(new File(PATH + FPREFERENCIAS));
-        int total= 0;
-        while (inPref.hasNextLine() && total < numEstudantes) {
+        int i= 0;
+        while (inPref.hasNextLine() && i < numEstudantes) {
             String linha = inPref.nextLine().trim();
             if (!linha.isEmpty() && linha.charAt(0) != '#') {
                 String[] dados = dividirLinha(linha);
-                if (validarPreferencias(dados)) {
+                if (validarPreferencias(linha, dados,numEstudantes, ramoEst, numEst, codProj, ramoProj, numProj)) {
                     for (int j = 1; j <= MAXPREFS; j++) {
-                        prefs[total][j - 1] = Integer.parseInt(dados[j]);
+                        prefs[i][j - 1] = Integer.parseInt(dados[j]);
                         System.out.print("Dados carregados.");
                     }
-                    total++;
+                    i++;
                 } else {
                     System.out.println("Preferências inválidas na linha. ");
                 }
@@ -178,7 +247,60 @@ public class Main {
         }
         inPref.close();
     }
-    public static boolean validarPreferencias(){
+    public static boolean validarPreferencias(String linha,String[] dados,int numEstudantes, int[] ramoEst, int[] numEst, int[]codProj, int[]ramoProj, int numProjetos){
+        int k=1; boolean valido=true; boolean validadas=true;
+        if (dados.length != MAXPREFS + 1) {
+            System.out.print("Número de campos inválido na linha " + linha);
+        }
+        else {
+            while (valido && k < dados.length) {
+                valido = validarInt(dados[k]);
+                k++;
+            }
+        } if(valido) {
+            int numero = Integer.parseInt(dados[0]);
+            int j = pesquisarElemento(numEst, numEstudantes, numero);
+            if (j < 0) {
+                System.out.print("Erro: preferências de estudante inexistente de numero" + numero);
+            } else {
+                validadas=preferenciasValidas(numero, dados, ramoEst[j], codProj, ramoProj, numProjetos);
+            }
+        }else{
+            System.out.print("Valor não inteiro na linha " + linha);
+        }
+        return validadas;
+    }
+    public static boolean preferenciasValidas(int numero, String[] dados, int ramoEst, int[] codProj, int[] ramoProj, int numProjetos) {
+        boolean valido= true;
+        for (int j = 1; j <= MAXPREFS; j++) {
+            int pref = Integer.parseInt(dados[j]);
+            if (pref != 0) {
+                int i= pesquisarElemento(codProj, numProjetos, pref);
+                if (i < 0) {
+                    System.out.print("Erro: estudante " + numero + " indicou o projeto inexistente " + pref);
+                    valido= false;
+                }
+                if (ramoProj[i] != ramoEst) {
+                    System.out.print("Erro: estudante " + numero + " indicou o projeto " + pref + " de outro ramo.");
+                    valido= false;
+                }
+                if (preferenciaRepetida(dados, j, pref)) {
+                    System.out.print("Erro: estudante " + numero + " repetiu o projeto " + pref);
+                    valido= false;
+                }
+            }
+        }
+        return valido;
+    }
+    public static boolean preferenciaRepetida(String[] dados, int posicao, int pref) {
+        boolean repetida = false;
+        int k = 1;
+        while (!repetida && k < posicao) {
+            if (Integer.parseInt(dados[k]) == pref) {
+                repetida = true;
+            }
+            k++;
+        }
+        return repetida;
     }
 }
-
