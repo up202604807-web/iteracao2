@@ -606,12 +606,12 @@ public class Main {
     }
     public static void guardarResultados(int[] totais, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
         Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
-        for (int i = 0; i < numEstudantes; i++){
+        for (int i = 0; i < totais[0]; i++){
             saida.format("%d;%d;%d;%.2f%n", numEst[i], projAtrib[i], prefObtida[i], pontEst[i]);
         }
         saida.close();
         saida = new Formatter (new File (PATH + FPROJATUALIZADOS));
-        for (int j = 0; j < numProj; j++){
+        for (int j = 0; j < totais[2]; j++){
             saida.format("%d;%s;%d;%d;%d%n", codProj[j], nomeProj[j], ramoProj[j], vagasDisp[j] - vagasOcup[j], vagasOcup[j]);
         }
         saida.close();
