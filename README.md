@@ -303,4 +303,59 @@ public class Main {
         }
         return repetida;
     }
+    public static void listarEstudantesPA(int numEstudantes, int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst) {
+        if (numEstudantes == 0) {
+            System.out.println("Não existem estudantes carregados.");
+        } else {
+            int[] ordem = criarOrdem(numEstudantes);
+            ordenarPorSeriacao(ordem, numEst, ectsConc, mediaEst, pontEst);
+            System.out.print("Número;Nome;Ramo;Média;Eficácia;Pontuação");
+            for (int k = 0; k < numEstudantes; k++) {
+                int i = ordem[k];
+                outprintEstudante(numEst[i], nomeEst[i], ramoEst[i], mediaEst[i], calculoEficacia(ectsConc[i], ectsInsc[i]), pontEst[i]);
+            }
+        }
+    }
+    public static float calculoEficacia(int x, int y) {
+        return (float) x / y;
+    }
+    public static int[] criarOrdem(int n) {
+        int[] ordem = new int[n];
+        for (int i = 0; i < n; i++) {
+            ordem[i] = i;
+        }
+        return ordem;
+    }
+    public static void trocar(int[] v, int a, int b) {
+        int aux = v[a];
+        v[a] = v[b];
+        v[b] = aux;
+    }
+    public static boolean compararCandidatos(int a, int b, int[] numEst, int[] ectsConc, float[] mediaEst, float[] pontEst) {
+        boolean aFrente;
+        if (Math.abs(pontEst[a] - pontEst[b]) > 0.0001f) {
+            aFrente = pontEst[a] > pontEst[b];
+        } else if (ectsConc[a] != ectsConc[b]) {
+            aFrente = ectsConc[a] > ectsConc[b];
+        } else if (Math.abs(mediaEst[a] - mediaEst[b]) > 0.0001f) {
+            aFrente = mediaEst[a] > mediaEst[b];
+        } else {
+            aFrente = numEst[a] < numEst[b];
+        }
+        return aFrente;
+    }
+    public static void ordenarPorSeriacao(int[] indices, int[] numEst, int[] ectsConc, float[] mediaEst, float[] pontEst) {
+        for (int i = 0; i < indices.length - 1; i++) {
+            int melhor = i;
+            for (int j = i + 1; j < indices.length; j++) {
+                if (compararCandidatos(indices[j], indices[melhor], numEst, ectsConc, mediaEst, pontEst)) {
+                    melhor = j;
+                }
+            }
+            trocar(indices, i, melhor);
+        }
+    }
+    public static void outprintEstudante(int numero, String nome, int ramo, float media, float eficacia, float pontuacao) {
+        System.out.printf(Locale.US, "%d %s %d %.2f %.2f%% %.2f %n", numero, nome, ramo, media, eficacia * 100, pontuacao);
+    }
 }
