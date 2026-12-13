@@ -117,9 +117,10 @@ public class Main {
         return dados;
     }
     public static int carregarDadosEstudantes(int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib) throws FileNotFoundException {
-        Scanner inE = new Scanner(new File( FESTUDANTES));
+        File ficheiro = new File (PATH + FESTUDANTES);
+        Scanner inE = new Scanner(ficheiro);
         int i= 0;
-        if (!FESTUDANTES.exists()) {
+        if (!ficheiro.exists()) {
             System.out.print("Ficheiro " + FESTUDANTES + " não encontrado.\n");
         } else {
             while (inE.hasNextLine()&& i<MAXESTUDANTES) {
@@ -200,7 +201,9 @@ public class Main {
     }
     public static int carregarDadosProjetos(int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException {
         int i = 0;
-        if(!FPROJETOS.exists()){
+        File ficheiro = new File (PATH + FPROJETOS);
+        Scanner inProj = new Scanner(ficheiro);
+        if(!ficheiro.exists()){
             System.out.print("Ficheiro " + FPROJETOS + " não encontrado.\n");
         }else{
             Scanner inProj = new Scanner(new File(PATH + FPROJETOS));
@@ -254,8 +257,9 @@ public class Main {
                 prefs[i][j] = 0;
             }
         }
-        File f = new File(PATH + FPREFERENCIAS);
-        if (!f.exists()) {
+        File ficheiro = new File(PATH + FPREFERENCIAS);
+        Scanner inPref = new Scanner (ficheiro);
+        if (!ficheiro.exists()) {
             System.out.print("Ficheiro " + FPREFERENCIAS + " não encontrado.\n");
         } else {
             Scanner inPref = new Scanner(f);
@@ -605,12 +609,14 @@ public class Main {
         }
     }
     public static void guardarResultados(int[] totais, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
-        Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
+        File ficheiroAtribuicoes = new File (PATH + FATRIBUICOES);
+        File ficheiroProjetos = new File (PATH + FPROJATUALIZADOS);
+        Formatter saida = new Formatter (ficheiroAtribuicoes);
         for (int i = 0; i < totais[0]; i++){
             saida.format("%d;%d;%d;%.2f%n", numEst[i], projAtrib[i], prefObtida[i], pontEst[i]);
         }
         saida.close();
-        saida = new Formatter (new File (PATH + FPROJATUALIZADOS));
+        saida = new Formatter (ficheiroProjetos);
         for (int j = 0; j < totais[2]; j++){
             saida.format("%d;%s;%d;%d;%d%n", codProj[j], nomeProj[j], ramoProj[j], vagasDisp[j] - vagasOcup[j], vagasOcup[j]);
         }
