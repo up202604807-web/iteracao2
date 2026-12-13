@@ -69,6 +69,7 @@ public class Main {
                 break;
             case 2:
                 listarEstudantesPA(totais[0], numEst, nomeEst,ramoEst, ectsInsc, ectsConc, mediaEst, pontEst);
+                break;
             case 3:
                 break;
             case 4:
