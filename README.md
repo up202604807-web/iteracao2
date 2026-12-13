@@ -402,6 +402,106 @@ public class Main {
             }
         }
     }
+    public static void listarProjetosPorProcura(int numEstudantes, int numProjetos, int[][] prefs, int[] codProj, String[] nomeProj) {
+        if (numProjetos == 0) {
+            System.out.println("Não existem projetos carregados.");
+        } else {
+            int[] procura = calcularProcura(numEstudantes, numProjetos, prefs, codProj);
+            int[] ordem = criarOrdem(numProjetos);
+            ordenarProjetosPorProcura(ordem, codProj, procura);
+            System.out.printf("%s %s %s%n", "Código", "Designação", "1.ª preferência");
+            for (int k = 0; k < numProjetos; k++) {
+                int p = ordem[k];
+                System.out.printf("%d %s %d%n", codProj[p], nomeProj[p], procura[p]);
+            }
+        }
+    }
+    public static int[] calcularProcura(int numEstudantes, int numProjetos, int[][] prefs, int[] codProj) {
+        int[] procura = new int[numProjetos];
+        for (int p = 0; p < numProjetos; p++) {
+            for (int i = 0; i < numEstudantes; i++) {
+                if (prefs[i][0] == codProj[p]) {
+                    procura[p]++;
+                }
+            }
+        }
+        return procura;
+    }
+    public static void ordenarProjetosPorProcura(int[] indices, int[] codProj, int[] procura) {
+        for (int i = 0; i < indices.length - 1; i++) {
+            int melhor = i;
+            for (int j = i + 1; j < indices.length; j++) {
+                int pj = procura[indices[j]];
+                int pm = procura[indices[melhor]];
+                if (pj > pm || (pj == pm && codProj[indices[j]] < codProj[indices[melhor]])) {
+                    melhor = j;
+                }
+            }
+            trocar(indices, i, melhor);
+        }
+    }
+    public static void executarAtribuicao(int numEstudantes, int numProjetos, int[][] prefs, int[] numEst, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] codProj, int[] vagasDisp, int[] vagasOcup, int[] projAtrib, int[] prefObtida) {
+        reiniciarAtribuicoes(numEstudantes, numProjetos, projAtrib, prefObtida, vagasOcup);
+        int ronda = 0;
+        while (ronda < MAXPREFS && contarColocados(projAtrib, numEstudantes) < numEstudantes) {
+            for (int p = 0; p < numProjetos; p++) {
+                atribuirVagasProjeto(p, ronda, numEstudantes, prefs, numEst, ectsConc, mediaEst, pontEst, codProj, vagasDisp, vagasOcup, projAtrib, prefObtida);
+            }
+            ronda++;
+        }
+    }
+    public static void reiniciarAtribuicoes(int numEstudantes, int numProjetos, int[] projAtrib, int[] prefObtida, int[] vagasOcup) {
+        for (int i = 0; i < numEstudantes; i++) {
+            projAtrib[i] = 0;
+            prefObtida[i] = 0;
+        }
+        for (int p = 0; p < numProjetos; p++) {
+            vagasOcup[p] = 0;
+        }
+    }
+    public static int contarColocados(int[] projAtrib, int numEstudantes) {
+        int total = 0;
+        for (int i = 0; i < numEstudantes; i++) {
+            if (projAtrib[i] != 0) {
+                total++;
+            }
+        }
+        return total;
+    }
+    public static boolean ehCandidato(int i, int codigo, int ronda, int[][] prefs, int[] projAtrib) {
+        return projAtrib[i] == 0 && prefs[i][ronda] == codigo;
+    }
+    public static int[] determinarCandidatos(int codigo, int ronda, int[][] prefs, int[] projAtrib, int numEstudantes) {
+        int total = 0;
+        for (int i = 0; i < numEstudantes; i++) {
+            if (ehCandidato(i, codigo, ronda, prefs, projAtrib)) {
+                total++;
+            }
+        }
+        int[] candidatos = new int[total];
+        int k = 0;
+        for (int i = 0; i < numEstudantes; i++) {
+            if (ehCandidato(i, codigo, ronda, prefs, projAtrib)) {
+                candidatos[k] = i;
+                k++;
+            }
+        }
+        return candidatos;
+    }
+    public static void atribuirVagasProjeto(int p, int ronda, int numEstudantes, int[][] prefs, int[] numEst, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] codProj, int[] vagasDisp, int[] vagasOcup, int[] projAtrib, int[] prefObtida) {
+        int livres = vagasDisp[p] - vagasOcup[p];
+        if (livres > 0) {
+            int[] candidatos = determinarCandidatos(codProj[p], ronda, prefs, projAtrib, numEstudantes);
+            ordenarPorSeriacao(candidatos, numEst, ectsConc, mediaEst, pontEst);
+            int k = 0;
+            while (k < candidatos.length && k < livres) {
+                projAtrib[candidatos[k]] = codProj[p];
+                prefObtida[candidatos[k]] = ronda + 1;
+                vagasOcup[p]++;
+                k++;
+            }
+        }
+    }
     public static void consultarColocados(int numEstudantes, int[] numEst, String[] nomeEst, int[] projAtrib, int[] prefObtida, float[] pontEst) {
         int[] idx = criarOrdem(numEstudantes);
         ordenarPorNumero(idx, numEst);
