@@ -229,28 +229,27 @@ public class Main {
         return valido;
     }
     public static void carregarPreferencias(int[][] prefs, int numEstudantes, int numProj, int[] ramoEst, int []numEst, int[] codProj, int[] ramoProj) throws FileNotFoundException {
-        if (numEstudantes > MAXESTUDANTES) {
-            System.out.print("Número máximo de estudantes atingido no ficheiro de preferências.\n");
-        }
-        Scanner inPref = new Scanner(new File(PATH + FPREFERENCIAS));
-        int i= 0;
-        while (inPref.hasNextLine() && i < numEstudantes) {
-            String linha = inPref.nextLine().trim();
-            if (!linha.isEmpty() && linha.charAt(0) != '#') {
-                String[] dados = dividirLinha(linha);
-                if (validarPreferencias(linha, dados,numEstudantes, ramoEst, numEst, codProj, ramoProj, numProj)) {
-                    for (int j = 1; j <= MAXPREFS; j++) {
-                        prefs[i][j - 1] = Integer.parseInt(dados[j]);    
-                    }
-                    System.out.print("Dados carregados.\n");
-                    i++;
-                } else {
-                    System.out.print("Preferências inválidas na linha.\n");
+    if (numEstudantes > MAXESTUDANTES) {
+        System.out.print("Número máximo de estudantes atingido no ficheiro de preferências.\n");
+    }
+    Scanner inPref = new Scanner(new File(PATH + FPREFERENCIAS));
+    while (inPref.hasNextLine()) {
+        String linha = inPref.nextLine().trim();
+        if (!linha.isEmpty() && linha.charAt(0) != '#') {
+            String[] dados = dividirLinha(linha);
+            if (validarPreferencias(linha, dados, numEstudantes, ramoEst, numEst, codProj, ramoProj, numProj)) {
+                int i = pesquisarElemento(numEst, numEstudantes, Integer.parseInt(dados[0]));
+                for (int j = 1; j <= MAXPREFS; j++) {
+                    prefs[i][j - 1] = Integer.parseInt(dados[j]);
                 }
+                System.out.print("Dados carregados.\n");
+            } else {
+                System.out.print("Preferências inválidas na linha.\n");
             }
         }
-        inPref.close();
     }
+    inPref.close();
+}
     public static boolean validarPreferencias(String linha,String[] dados,int numEstudantes, int[] ramoEst, int[] numEst, int[]codProj, int[]ramoProj, int numProjetos){
         int k=0; boolean valido=true; boolean validadas=true;
         if (dados.length != MAXPREFS + 1) {
