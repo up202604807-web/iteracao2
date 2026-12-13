@@ -279,8 +279,7 @@ public class Main {
                 if (i < 0) {
                     System.out.print("Estudante " + numero + " indicou o projeto inexistente " + pref + "\n");
                     valido= false;
-                }
-                if (ramoProj[i] != ramoEst) {
+                } else if (ramoProj[i] != ramoEst) {
                     System.out.print("Estudante " + numero + " indicou o projeto " + pref + " de outro ramo.\n");
                     valido= false;
                 }
