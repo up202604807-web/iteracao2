@@ -402,45 +402,45 @@ public class Main {
             }
         }
     }
-    public static void consultarColocados(int numEstudantes, int[] numEst, String[] nomeEst, int[] projAtrib, int[] prefObtida, float[] pontEst){
-        int[] idx = indices(numEstudantes);
-        ordenarPorNumero(idx, numEst);
-        System.out.print("\nESTUDANTES COLOCADOS");
-        System.out.printf("%-10s %-22s %-9s %-12s %s%n","Número", "Nome","Projeto","Preferência", "Pontuação");
-            for( int k = 0; k < numEstudantes; k++){
-            int i=idx[k];
-            if(projAtrib[i]!=0){
-                System.out.printf("%-10d %-22s %-9d %-12s %.2f%n", numEst[i], nomeEst[i], projAtrib[i], prefObtida[i]+".ª",pontEst[i]);
+    public static void consultarColocados(int numEstudantes, int[] numEst, String[] nomeEst, int[] projAtrib, int[] prefObtida, float[] pontEst) {
+    int[] idx = criarOrdem(numEstudantes);
+    ordenarPorNumero(idx, numEst);
+    System.out.print("\nESTUDANTES COLOCADOS");
+    System.out.printf("%-10s %-22s %-9s %-12s %s%n", "Número", "Nome", "Projeto", "Preferência", "Pontuação");
+    for (int k = 0; k < numEstudantes; k++) {
+        int i = idx[k];
+        if (projAtrib[i] != 0) {
+            System.out.printf("%-10d %-22s %-9d %-12s %.2f%n", numEst[i], nomeEst[i], projAtrib[i], prefObtida[i]+".ª", pontEst[i]);
+        }
+    }
+}
+    public static void consultarNaoColocados(int numEstudantes, int[] numEst, String[] nomeEst, int[] projAtrib, float[] pontEst) {
+    int[] idx = criarOrdem(numEstudantes);
+    ordenarPorNumero(idx, numEst);
+    System.out.print("\nESTUDANTES NÃO COLOCADOS");
+    System.out.printf("%-10s %-22s %s%n", "Número", "Nome", "Pontuação");
+    for (int k = 0; k < numEstudantes; k++) {
+        int i = idx[k];
+        if (projAtrib[i] != 0) {
+            System.out.printf("%-10d %-22s %.2f%n", numEst[i], nomeEst[i], pontEst[i]);
+        }
+    }
+}
+    public static int[] ordenarProjetos(int numProj, int[] codProj, int[] chave) {
+    int[] idx = criarOrdem(numProj);
+    for (int i = 0; i < numProj - 1; i++) {
+        for (int j = i + 1; j < numProj; j++) {
+            boolean maiorChave = chave[idx[j]] > chave[idx[i]];
+            boolean empate = chave[idx[j]] == chave[idx[i]] && codProj[idx[j]] < codProj[idx[i]];
+            if (maiorChave || empate) {
+                int temp = idx[i];
+                idx[i] = idx[j];
+                idx[j] = temp;
             }
         }
     }
-    public static void consultarNaoColocados(int numEstudantes, int[] numEst, String[] nomeEst,int[] projAtrib, float[] pontEst){
-        int[] idx = indices(numEstudantes);
-        ordenarPorNumero(idx, numEst);
-        System.out.print("\nESTUDANTES NÃO COLOCADOS");
-        System.out.printf("%-10s %-22s %s%n", "Número", "Nome", "Pontuação");
-        for( int k = 0; k < numEstudantes; k++) {
-            int i = idx[k];
-            if (projAtrib[i] != 0) {
-                System.out.printf("%-10d %-22s  %.2f%n", numEst[i], nomeEst[i], pontEst[i]);
-            }
-        }
-    }
-    public static int[] ordenarProjetos(int numProj, int[] codProj, int[] chave){
-        int[] idx = indices(numProj);
-        for(int i = 0; i < numProj - 1; i++){
-            for(int j = i + 1; j < numProj; j++){
-                boolean maiorChave = chave[idx[j]] > chave[idx[i]];
-                boolean empate = chave[idx[j]] == chave[idx[i]] && codProj[idx[j]] < codProj[idx[i]];
-                if (maiorChave || empate){
-                    int temp = idx[i];
-                    idx[i] = idx[j];
-                    idx[j] = temp;
-                }
-            }
-        }
-        return idx;
-    }
+    return idx;
+}
     public static void consultarVagasDisponiveis(int numProj, int[] codProj, String[] nomeProj, int[] vagasDisp, int[] vagasOcup){
         System.out.print("\n PROJETOS COM VAGAS DISPONÍVEIS");
         System.out.printf("%-8s %-40s %s%n", "Código", "Designação", "Vagas livres");
