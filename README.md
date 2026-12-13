@@ -590,5 +590,6 @@ public class Main {
         for (int j = 0; j < numProj; j++){
             saida.format("%d;%s;%d;%d;%d%n", codProj[j], nomeProj[j], ramoProj[j], vagasDisp[j] - vagasOcup[j], vagasOcup[j]);
         }
+        saida.close();
     }
 }
