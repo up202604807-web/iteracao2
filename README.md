@@ -34,17 +34,25 @@ public class Main {
         int [] totais=new int[2];
         int opcao;
         boolean carregado = false;
+        boolean atribuido = false;
         do {
             menu();
             opcao = ler.nextInt();
             if (opcao == 1) {
                 interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, prefObtida, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs, totais);
                 carregado = true;
+                atribuido = false;
             } else if (opcao >= 2 && opcao <= 10) {
                 if (!carregado) {
                     System.out.print("Precisa de carregar os dados nos ficheiros. Seleciona a opção 1 do menu.\n");
+                } else if (opcao >= 6 && !atribuido) {
+                    System.out.println("Precisa de executar a atribuição "
+                            + "dos projetos. Seleciona a opção 5 do menu.");
                 } else {
                     interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, prefObtida, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs, totais);
+                    if (opcao == 5) {
+                        atribuido = true;
+                    }
                 }
             } else if (opcao != 0) {
                 System.out.print("Opção inválida.\n");
