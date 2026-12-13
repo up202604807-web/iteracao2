@@ -142,8 +142,8 @@ public class Main {
                 }
             }
         }
-        return i;
         inE.close();
+        return i;
     }
     public static float calculoPA(float x, int y, int z) {
         return x * ((float) y / z);
