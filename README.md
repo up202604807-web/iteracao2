@@ -619,7 +619,7 @@ public static void imprimirGrafico(int[] distribuicao) {
         System.out.print(distribuicao[k] + "\n");
     }
 }
-    public static void guardarResultados(int numEstudantes, int numProj, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
+    public static void guardarResultados(int [] totais, int numEstudantes, int numProj, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
         Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
         for (int i = 0; i < numEstudantes; i++){
             saida.format("%d;%d;%d;%.2f%n", numEst[i], projAtrib[i], prefObtida[i], pontEst[i]);
