@@ -552,21 +552,6 @@ public class Main {
             }
         }
     }
-    public static int[] ordenarProjetos(int numProj, int[] codProj, int[] chave) {
-        int[] idx = criarOrdem(numProj);
-        for (int i = 0; i < numProj - 1; i++) {
-            for (int j = i + 1; j < numProj; j++) {
-                boolean maiorChave = chave[idx[j]] > chave[idx[i]];
-                boolean empate = chave[idx[j]] == chave[idx[i]] && codProj[idx[j]] < codProj[idx[i]];
-                if (maiorChave || empate) {
-                    int temp = idx[i];
-                    idx[i] = idx[j];
-                    idx[j] = temp;
-                }
-            }
-        }
-        return idx;
-    }
     public static void consultarVagasDisponiveis(int numProj, int[] codProj, String[] nomeProj, int[] vagasDisp, int[] vagasOcup){
         System.out.print("\n PROJETOS COM VAGAS DISPONÍVEIS\n");
         System.out.printf("%-8s %-40s %s%n", "Código", "Designação", "Vagas livres");
