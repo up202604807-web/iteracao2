@@ -37,7 +37,7 @@ public class Main {
                 carregado = true;
             } else if (opcao >= 2 && opcao <= 10) {
                 if (!carregado) {
-                    System.out.println("Precisa de carregar os dados nos ficheiros. Seleciona a opção 1 do menu.");
+                    System.out.print("Precisa de carregar os dados nos ficheiros. Seleciona a opção 1 do menu.\n");
                 } else {
                     interpretarOpcao(opcao, numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup, prefs);
                 }
@@ -86,10 +86,10 @@ public class Main {
             case 10:
                 break;
             case 0:
-                System.out.print("A sair.");
+                System.out.print("A sair.\n");
                 break;
             default:
-                System.out.print("Numero da opção errada.");
+                System.out.print("Numero da opção errada.\n");
                 break;
         }
     }
@@ -116,7 +116,7 @@ public class Main {
                     mediaEst[i] = Float.parseFloat(dados[5]);
                     pontEst[i] = calculoPA(mediaEst[i], ectsConc[i], ectsInsc[i]);
                     projAtrib[i] = 0;
-                    System.out.print("Dados dos estudantes carregado.");
+                    System.out.print("Dados dos estudantes carregado.\n");
                     i++;
                 }
             }
@@ -130,23 +130,23 @@ public class Main {
     public static boolean validarEstudante(String linha, String[] dados, int[] numEst, int i) {
         boolean valido = false;
         if (i >= numEst.length) {
-            System.out.print("Capacidade máxima de estudantes atingida na linha" + linha);
+            System.out.print("Capacidade máxima de estudantes atingida na linha" + linha + "\n");
         } else if (dados.length != 6) {
-            System.out.print("Número de informações inválido na linha " + linha);
+            System.out.print("Número de informações inválido na linha " + linha + "\n");
         } else if (!validarInt(dados[0]) || !validarInt(dados[2]) || !validarInt(dados[3]) || !validarInt(dados[4]) ) {
-            System.out.print("Valor numérico inválido na linha " + linha);
+            System.out.print("Valor numérico inválido na linha " + linha + "\n");
         } else if (dados[1].isEmpty()) {
-            System.out.print("Nome vazio na linha" + linha);
+            System.out.print("Nome vazio na linha" + linha + "\n");
         } else if (pesquisarElemento(numEst, i, Integer.parseInt(dados[0]))>=0) {
-            System.out.print("Número de estudante repetido na linha " + linha);
+            System.out.print("Número de estudante repetido na linha " + linha + "\n");
         } else if (Integer.parseInt(dados[2]) < 1) {
-            System.out.print("Ramo inválido na linha" + linha);
+            System.out.print("Ramo inválido na linha" + linha + "\n");
         } else if (Integer.parseInt(dados[3]) <= 0) {
-            System.out.print("ECTS inscritos deve ser superior a zero na linha " + linha);
+            System.out.print("ECTS inscritos deve ser superior a zero na linha " + linha + "\n");
         } else if (Integer.parseInt(dados[4]) > Integer.parseInt(dados[3])) {
-            System.out.print("ECTS concluídos superiores aos inscritos na linha" + linha);
+            System.out.print("ECTS concluídos superiores aos inscritos na linha" + linha + "\n");
         } else if (Double.parseDouble(dados[5]) > 20) {
-            System.out.print("Média fora do intervalo 0-20 na linha" + linha);
+            System.out.print("Média fora do intervalo 0-20 na linha" + linha + "\n");
         } else {
             valido = true;
         }
@@ -157,7 +157,7 @@ public class Main {
         int i=0;
         if(dado.isEmpty() || dado.length() > 9){
             valido=false;
-        }else {
+        } else {
             while (valido && i < dado.length()) {
                 if (dado.charAt(i) < '0' || dado.charAt(i) > '9') {
                     valido = false;
@@ -191,10 +191,10 @@ public class Main {
                         ramoProj[i] = Integer.parseInt(dados[2]);
                         vagasDisp[i] = Integer.parseInt(dados[3]);
                         vagasOcup[i] = 0;
-                        System.out.print("Dados dos projetos carregado.");
+                        System.out.print("Dados dos projetos carregado.\n");
                         i++;
                     } else {
-                        System.out.print("Dados dos projetos inválidos.");
+                        System.out.print("Dados dos projetos inválidos.\n");
                     }
                 }
         }
@@ -204,21 +204,21 @@ public class Main {
     public static boolean validarProjetos(String linha, String[] dados, int[] codProj, int i) {
         boolean valido = false;
         if (i >= codProj.length) {
-            System.out.println("Capacidade máxima de projetos atingida na linha  " + linha);
+            System.out.println("Capacidade máxima de projetos atingida na linha  " + linha + "\n");
         } else if (dados.length != 4) {
-            System.out.println("Número de campos inválido na linha " + linha);
+            System.out.print("Número de campos inválido na linha " + linha + "\n");
         } else if (!validarInt(dados[0]) || !validarInt(dados[2]) || !validarInt(dados[3])) {
-            System.out.println("Valor não inteiro na linha " + linha);
+            System.out.print("Valor não inteiro na linha " + linha + "\n");
         } else if (dados[1].isEmpty()) {
-            System.out.println("Designação vazia na linha " + linha);
+            System.out.print("Designação vazia na linha " + linha + "\n");
         } else if (Integer.parseInt(dados[0]) == 0) {
-            System.out.println("Código de projetos inválido na linha " + linha);
+            System.out.print("Código de projetos inválido na linha " + linha + "\n");
         } else if (pesquisarElemento(codProj, i, Integer.parseInt(dados[0])) >= 0) {
-            System.out.println("Código de projetos repetido na linha " + linha);
+            System.out.print("Código de projetos repetido na linha " + linha + "\n");
         } else if (Integer.parseInt(dados[2]) < 1) {
-            System.out.println("Ramo inválido na linha " + linha);
+            System.out.print("Ramo inválido na linha " + linha + "\n");
         } else if (Integer.parseInt(dados[3]) <= 0) {
-            System.out.println("O número de vagas deve ser superior a zero na linha " + linha);
+            System.out.print("O número de vagas deve ser superior a zero na linha " + linha + "\n");
         } else {
             valido = true;
         }
@@ -226,7 +226,7 @@ public class Main {
     }
     public static void carregarPreferencias(int[][] prefs, int numEstudantes, int numProj, int[] ramoEst, int []numEst, int[] codProj, int[] ramoProj) throws FileNotFoundException {
         if (numEstudantes > MAXESTUDANTES) {
-            System.out.print("Número máximo de estudantes atingido no ficheiro de preferências.");
+            System.out.print("Número máximo de estudantes atingido no ficheiro de preferências.\n");
         }
         Scanner inPref = new Scanner(new File(PATH + FPREFERENCIAS));
         int i= 0;
@@ -237,11 +237,11 @@ public class Main {
                 if (validarPreferencias(linha, dados,numEstudantes, ramoEst, numEst, codProj, ramoProj, numProj)) {
                     for (int j = 1; j <= MAXPREFS; j++) {
                         prefs[i][j - 1] = Integer.parseInt(dados[j]);
-                        System.out.print("Dados carregados.");
+                        System.out.print("Dados carregados.\n");
                     }
                     i++;
                 } else {
-                    System.out.println("Preferências inválidas na linha. ");
+                    System.out.print("Preferências inválidas na linha.\n");
                 }
             }
         }
@@ -250,7 +250,7 @@ public class Main {
     public static boolean validarPreferencias(String linha,String[] dados,int numEstudantes, int[] ramoEst, int[] numEst, int[]codProj, int[]ramoProj, int numProjetos){
         int k=1; boolean valido=true; boolean validadas=true;
         if (dados.length != MAXPREFS + 1) {
-            System.out.print("Número de campos inválido na linha " + linha);
+            System.out.print("Número de campos inválido na linha " + linha + "\n");
         }
         else {
             while (valido && k < dados.length) {
@@ -261,12 +261,12 @@ public class Main {
             int numero = Integer.parseInt(dados[0]);
             int j = pesquisarElemento(numEst, numEstudantes, numero);
             if (j < 0) {
-                System.out.print("Preferências de estudante inexistente de numero" + numero);
+                System.out.print("Preferências de estudante inexistente de numero" + numero + "\n");
             } else {
                 validadas=preferenciasValidas(numero, dados, ramoEst[j], codProj, ramoProj, numProjetos);
             }
         }else{
-            System.out.print("Valor não inteiro na linha " + linha);
+            System.out.print("Valor não inteiro na linha " + linha + "\n");
         }
         return validadas;
     }
@@ -277,15 +277,15 @@ public class Main {
             if (pref != 0) {
                 int i= pesquisarElemento(codProj, numProjetos, pref);
                 if (i < 0) {
-                    System.out.print("Estudante " + numero + " indicou o projeto inexistente " + pref);
+                    System.out.print("Estudante " + numero + " indicou o projeto inexistente " + pref + "\n");
                     valido= false;
                 }
                 if (ramoProj[i] != ramoEst) {
-                    System.out.print("Estudante " + numero + " indicou o projeto " + pref + " de outro ramo.");
+                    System.out.print("Estudante " + numero + " indicou o projeto " + pref + " de outro ramo.\n");
                     valido= false;
                 }
                 if (preferenciaRepetida(dados, j, pref)) {
-                    System.out.print("Estudante " + numero + " repetiu o projeto " + pref);
+                    System.out.print("Estudante " + numero + " repetiu o projeto " + pref + "\n");
                     valido= false;
                 }
             }
