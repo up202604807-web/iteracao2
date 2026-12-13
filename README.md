@@ -567,7 +567,7 @@ public class Main {
         }
         return idx;
     }
-    public static void consultarVagasDisponiveis(int[] totais, int numProj, int[] codProj, String[] nomeProj, int[] vagasDisp, int[] vagasOcup){
+    public static void consultarVagasDisponiveis(int numProj, int[] codProj, String[] nomeProj, int[] vagasDisp, int[] vagasOcup){
         System.out.print("\n PROJETOS COM VAGAS DISPONÍVEIS\n");
         System.out.printf("%-8s %-40s %s%n", "Código", "Designação", "Vagas livres");
         for(int j=0; j < numProj; j++){
@@ -619,7 +619,7 @@ public static void imprimirGrafico(int[] distribuicao) {
         System.out.print(distribuicao[k] + "\n");
     }
 }
-    public static void guardarResultados(int [] totais, int numEstudantes, int numProj, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
+    public static void guardarResultados(int[] totais int numEstudantes, int numProj, int[] numEst, int[] projAtrib, int[] prefObtida, float[] pontEst, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup) throws FileNotFoundException{
         Formatter saida = new Formatter (new File( PATH + FATRIBUICOES));
         for (int i = 0; i < numEstudantes; i++){
             saida.format(Locale.US, "%d;%d;%d;%.2f%n", numEst[i], projAtrib[i], prefObtida[i], pontEst[i]);
