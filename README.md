@@ -78,18 +78,25 @@ public class Main {
                 listarProjetos(totais[1], codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
                 break;
             case 4:
+                listarProjetosPorProcura(totais[0], totais[1], prefs, codProj, nomeProj);
                 break;
             case 5:
+                executarAtribuicao(totais[0], totais[1], prefs, numEst, ectsConc, mediaEst, pontEst, codProj, vagasDisp, vagasOcup, projAtrib, prefObtida);
                 break;
             case 6:
+                consultarColocados(totais[0], numEst, nomeEst, projAtrib, prefObtida, pontEst);
                 break;
             case 7:
+                consultarNaoColocados(totais[0], numEst, nomeEst, projAtrib, pontEst);
                 break;
             case 8:
+                consultarVagasDisponiveis(totais[1], codProj, nomeProj, vagasDisp, vagasOcup);
                 break;
             case 9:
+                apresentarEstatisticas(totais[0], totais[1], projAtrib, prefObtida, vagasDisp, vagasOcup);
                 break;
             case 10:
+                guardarResultados(totais[0], totais[1], numEst, projAtrib, prefObtida, pontEst, codProj, nomeProj, ramoProj, vagasDisp, vagasOcup);
                 break;
             case 0:
                 System.out.print("A sair.\n");
