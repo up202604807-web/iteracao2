@@ -64,7 +64,7 @@ public class Main {
                 "0 - Sair\n" +
                 "Digite a opção do menu:");
     }
-    public static void interpretarOpcao(int opcao, int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup, int[][] prefs, int[] totais) throws FileNotFoundException {
+    public static void interpretarOpcao(int opcao, int[] numEst, String[] nomeEst, int[] ramoEst, int[] ectsInsc, int[] ectsConc, float[] mediaEst, float[] pontEst, int[] projAtrib, int[] prefObtid, int[] codProj, String[] nomeProj, int[] ramoProj, int[] vagasDisp, int[] vagasOcup, int[][] prefs, int[] totais) throws FileNotFoundException {
         switch (opcao) {
             case 1:
                 totais[0] = carregarDadosEstudantes(numEst, nomeEst, ramoEst, ectsInsc, ectsConc, mediaEst, pontEst, projAtrib);
